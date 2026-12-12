@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从用户问题出发，而不是从零件出发">
+<meta name="author" content="孙启涵">
+<title>10：设计思维 · 孙启涵的 HTMLLog</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · 造你所想</small></a>
+    <div class="header-spacer"></div>
+    <nav class="header-links" aria-label="站点导航">
+      <a href="index.html" class="hide-sm">目录</a>
+      <a href="7.html" class="hide-sm">中期项目</a>
+      <button class="theme-toggle" type="button" aria-label="切换浅色/深色">☾</button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="doc-banner">从代码到实物 · 造你所想 · 课程个人日志网站（HTMLLog）</p>
+  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="9.html">← 上一条：9：激光切割</a><a class="pn next" href="11.html">下一条：11：期末创新项目 →</a></nav>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>10 设计思维</span></nav>
+  <article class="prose">
+    <header class="page-head">
+      <h1>10：设计思维</h1>
+      <p class="sub">从用户问题出发，而不是从零件出发</p>
+      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>双钻模型 / 用户访谈</li></ul>
+    </header>
+    <div data-toc></div>
+
+<div class="callout warn"><span class="t">本节状态：待补充</span>
+<p>方法与框架已整理，<strong>真实的用户访谈记录、需求到功能的映射、原型迭代尚未填写</strong>。</p></div>
+
+<h2>核心观念</h2>
+<p>设计思维不是"想得美"，而是<strong>把"我觉得用户需要"换成"用户真的遇到什么问题"</strong>。
+它对我最大的改变是：不要在还没搞清楚问题之前就开始画模型、写代码。</p>
+
+<h2>双钻模型：两次发散、两次收敛</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>阶段</th><th>要回答的问题</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>发现（发散）</td><td>谁会遇到什么问题？</td><td>访谈记录、观察笔记、场景清单</td></tr>
+<tr><td>定义（收敛）</td><td>最值得解决的是哪一个？</td><td>一句问题陈述 + 成功标准</td></tr>
+<tr><td>发展（发散）</td><td>有哪几种解法？</td><td>3 个以上方案草图，含"最土但能用"的方案</td></tr>
+<tr><td>交付（收敛）</td><td>哪个方案真的能做完？</td><td>原型 + 测试记录 + 迭代清单</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>问题陈述的写法</h2>
+<p>好用的问题陈述长这样：</p>
+<pre><code>[谁] 在 [什么场景] 下，因为 [什么障碍]，无法 [达成什么目标]。
+现在的做法是 [替代方案]，它的缺点是 [具体代价]。</code></pre>
+<p>套进一个具体例子（中期项目选题确定后换成自己的）：</p>
+<pre><code>住宿舍的学生 在 晚上熄灯后 的情况下，因为 桌面没有稳定光源，
+无法 继续看书画图。现在的做法是 用手机手电筒 / 台灯夹在床头，
+它的缺点是 角度别扭、碰一下就晃、电池很快没电。</code></pre>
+<p>这句话直接把技术方向限定了：需要"固定的安装方式 + 可调角度 + 稳定供电"，
+而不是"一盏更亮的灯"。如果当初只写"做一个台灯"，很可能做成一个单纯更亮的灯 ——
+但那不解决"晃"和"没地方固定"的问题。</p>
+
+<h2>访谈问题清单</h2>
+<ol>
+  <li>你上一次遇到这个问题是什么情况？当时具体发生了什么？</li>
+  <li>你现在是怎么解决的？用的是什么替代方案？</li>
+  <li>这件事多久发生一次？最麻烦的是哪一步？</li>
+  <li>如果有个工具能帮你，你最担心它出什么错？</li>
+  <li>你愿意为它腾出多大空间、多久维护一次？</li>
+</ol>
+<div class="callout tip"><span class="t">提问的原则</span>
+<p>问<strong>过去的行为</strong>，不要问"你会不会用"。人对未来的承诺极不可靠，但对"上次发生了什么"的回忆相当准确。
+第 4 个问题尤其重要 —— 它直接问出了"失效保护"的需求：用户最怕的出错方式，往往就是设计里最该加保护的地方。</p></div>
+
+<h2>从痛点到功能</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>用户说的（原话）</th><th>背后的痛点</th><th>对应的设计决定</th></tr></thead>
+<tbody>
+<tr><td class="muted">示例："每次都要调半天"</td><td class="muted">调整过程不可复现</td><td class="muted">加刻度或限位，一次设定就固定住</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">一次访谈能得到 5～10 条原话，但最后落成功能的通常只有 3 条 —— 这是正常的。
+重要的是每一条功能都能追回到一句具体的原话，而不是"我觉得用户会需要"。</p>
+
+<h2>原型的三层分级</h2>
+<ol>
+  <li><strong>纸原型 / 外观原型</strong>：确认尺寸、位置、怎么看屏幕。成本几乎为零，改十次都不心疼。</li>
+  <li><strong>功能原型</strong>：面包板 + 一根线，只验证最关键的闭环（土壤 → 泵）。</li>
+  <li><strong>样机</strong>：洞洞板/PCB + 外壳，能连续跑几天，暴露真正的问题。</li>
+</ol>
+<p>跳过前两层的代价是：在样机阶段才发现"屏幕位置反了""加水口被挡住"，返工成本变成十倍。</p>
+
+<div class="todo-block">
+<span class="t">待补充的内容</span>
+<ul>
+  <li>实际访谈记录（访谈了几个人、原话摘录）</li>
+  <li>方案草图（3 个以上）与选择理由</li>
+  <li>纸原型/功能原型的照片</li>
+  <li>用户试用反馈与据此做的修改</li>
+</ul>
+</div>
+
+  </article>
+  <nav class="pager" aria-label="翻页"><a class="prev" href="9.html"><span class="d">← 上一条</span><span class="l">9：激光切割</span></a><a class="next" href="11.html"><span class="d">下一条 →</span><span class="l">11：期末创新项目</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：造你所想</span>
+    <span class="spacer"></span>
+    <a href="index.html">站内目录</a>
+    <a href="https://swjtufablab.github.io/codes2things-people/" target="_blank" rel="noopener">课程 HTMLLog 索引</a>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

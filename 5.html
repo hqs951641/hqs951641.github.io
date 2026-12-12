@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从面包板到能拿在手上的电路">
+<meta name="author" content="孙启涵">
+<title>5：电子焊接 · 孙启涵的 HTMLLog</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · 造你所想</small></a>
+    <div class="header-spacer"></div>
+    <nav class="header-links" aria-label="站点导航">
+      <a href="index.html" class="hide-sm">目录</a>
+      <a href="7.html" class="hide-sm">中期项目</a>
+      <button class="theme-toggle" type="button" aria-label="切换浅色/深色">☾</button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="doc-banner">从代码到实物 · 造你所想 · 课程个人日志网站（HTMLLog）</p>
+  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="4.html">← 上一条：4：3D 打印</a><a class="pn next" href="6.html">下一条：6：嵌入式计算 →</a></nav>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>05 电子焊接</span></nav>
+  <article class="prose">
+    <header class="page-head">
+      <h1>5：电子焊接</h1>
+      <p class="sub">从面包板到能拿在手上的电路</p>
+      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>焊接 / 万用表 / 排错</li></ul>
+    </header>
+    <div data-toc></div>
+
+<div class="callout warn"><span class="t">本节状态：待补充</span>
+<p>工具、流程与安全注意事项已写好；<strong>实际焊接的作品、焊点特写照片尚未填写</strong>。</p></div>
+
+<h2>本节要交付什么</h2>
+<ul>
+  <li>一块能通电工作的电路（洞洞板或 PCB）；</li>
+  <li>焊点特写照片：好的焊点、以及自己焊坏的焊点；</li>
+  <li>一次“用万用表找出问题”的排查记录。</li>
+</ul>
+
+<h2>工具与耗材</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>类别</th><th>物品</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>焊接</td><td>恒温烙铁、烙铁架、焊锡丝、助焊剂、吸锡带</td><td>烙铁温度 330～360 ℃（有铅）/ 360～380 ℃（无铅）</td></tr>
+<tr><td>辅助</td><td>镊子、斜口钳、剥线钳、热缩管、放大镜</td><td>贴片元件必备镊子和放大镜</td></tr>
+<tr><td>测量</td><td>万用表（通断/电压/电阻）、直流电源</td><td>上电前先量通断，能省掉很多冒烟</td></tr>
+<tr><td>防护</td><td>护目镜、抽风或通风</td><td>剪脚时的飞屑、焊锡烟雾都要防</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>流程</h2>
+<ol class="steps">
+  <li><h4>先低后高、先小后大</h4><p>贴片电阻电容 → 芯片 → 排针/接插件 → 大件（电解电容、继电器）。矮的先焊，焊完才放得稳。</p></li>
+  <li><h4>先量后焊</h4><p>焊完每个关键节点先用万用表量一次通断，不要等全部焊完再查。</p></li>
+  <li><h4>上电前做三件事</h4><p>目检有没有连锡；量电源与地是否短路；限流电源从小到大给电压。</p></li>
+  <li><h4>焊点判断标准</h4><p>合格的焊点呈<strong>小丘状、表面光亮、润湿角小</strong>，能看出引脚轮廓；
+  球状、发暗、拉尖都是问题焊点。</p></li>
+</ol>
+
+<h2>常见问题</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>虚焊</td><td>温度不够、助焊剂不足、焊盘氧化</td><td>补助焊剂重新加热，让焊锡真正润湿焊盘</td></tr>
+<tr><td>连锡</td><td>焊锡过多、引脚间距小</td><td>吸锡带吸走多余焊锡，或加助焊剂后用烙铁"拖"开</td></tr>
+<tr><td>立碑（贴片一端翘起）</td><td>两端受热不均</td><td>两端交替加热，或先用胶固定</td></tr>
+<tr><td>焊盘脱落</td><td>温度过高、加热时间过长</td><td>降低温度、缩短加热时间；已脱落的用飞线补救</td></tr>
+<tr><td>元件烫坏</td><td>焊接时间超过 5 秒</td><td>夹镊子散热，单点加热不超过 3～5 秒</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout danger">
+  <span class="t">安全</span>
+  <p>烙铁用完立刻归架；<strong>不要用嘴吹焊锡烟雾</strong>；剪下的引脚尖会飞，戴护目镜；
+  电解电容注意极性，反接会鼓包甚至爆开。</p>
+</div>
+
+<div class="todo-block">
+  <span class="t">待补充的内容</span>
+  <ul>
+    <li>焊接作品的正面/背面照片</li>
+    <li>焊点特写（微距或放大），标注“合格 / 不合格”</li>
+    <li>万用表排错的过程记录（量了哪两点、读数是多少、结论是什么）</li>
+  </ul>
+</div>
+
+<h2>反思（待补充）</h2>
+<p class="muted">待补。</p>
+
+  </article>
+  <nav class="pager" aria-label="翻页"><a class="prev" href="4.html"><span class="d">← 上一条</span><span class="l">4：3D 打印</span></a><a class="next" href="6.html"><span class="d">下一条 →</span><span class="l">6：嵌入式计算</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：造你所想</span>
+    <span class="spacer"></span>
+    <a href="index.html">站内目录</a>
+    <a href="https://swjtufablab.github.io/codes2things-people/" target="_blank" rel="noopener">课程 HTMLLog 索引</a>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

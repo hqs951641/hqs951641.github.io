@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="切片、打印、后处理">
+<meta name="author" content="孙启涵">
+<title>4：3D 打印 · 孙启涵的 HTMLLog</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · 造你所想</small></a>
+    <div class="header-spacer"></div>
+    <nav class="header-links" aria-label="站点导航">
+      <a href="index.html" class="hide-sm">目录</a>
+      <a href="7.html" class="hide-sm">中期项目</a>
+      <button class="theme-toggle" type="button" aria-label="切换浅色/深色">☾</button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="doc-banner">从代码到实物 · 造你所想 · 课程个人日志网站（HTMLLog）</p>
+  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="3.html">← 上一条：3：3D 设计</a><a class="pn next" href="5.html">下一条：5：电子焊接 →</a></nav>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>04 3D 打印</span></nav>
+  <article class="prose">
+    <header class="page-head">
+      <h1>4：3D 打印</h1>
+      <p class="sub">切片、打印、后处理</p>
+      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>FDM / 切片 / PLA</li></ul>
+    </header>
+    <div data-toc></div>
+
+<div class="callout warn"><span class="t">本节状态：待补充</span>
+<p>下面的参数表和排错表是通用的准备内容；<strong>实际打印过程、切片截图与成品照片尚未填写</strong>。</p></div>
+
+<h2>本节要交付什么</h2>
+<ul>
+  <li>一份切片文件（<code>.gcode</code> 或 <code>.3mf</code>）与对应的参数记录；</li>
+  <li>打印实物的照片：整体、关键配合处、失败件的对比；</li>
+  <li>一次“打印失败了什么、为什么、怎么改”的记录。</li>
+</ul>
+
+<h2>PLA 打印参数（计划值）</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>参数</th><th>取值</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>层高</td><td>0.2 mm</td><td>0.4 mm 喷嘴的常用折中，强度和时间的平衡点</td></tr>
+<tr><td>壁厚 / 外墙层数</td><td>3 层（约 1.2 mm）</td><td>强度主要来自壁厚，不是填充率</td></tr>
+<tr><td>填充</td><td>15 % 网格</td><td>外壳类零件只承受装配应力，不需要高填充</td></tr>
+<tr><td>喷头温度</td><td>200 ℃</td><td>PLA 常见区间 195～210，先取中间值再微调</td></tr>
+<tr><td>热床温度</td><td>60 ℃</td><td>提高首层附着，防翘边</td></tr>
+<tr><td>打印速度</td><td>50 mm/s</td><td>外壳类零件优先保表面质量</td></tr>
+<tr><td>支撑</td><td>仅接触热床处 / 必要时加</td><td>支撑面会很粗糙，能改结构就别加支撑</td></tr>
+<tr><td>首层</td><td>0.25 mm 厚、20 mm/s</td><td>首层慢一点，能省掉 80% 的失败</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>打印前检查清单</h2>
+<ol>
+  <li>模型是否在打印平台中心，Z 轴是否贴住平台（不要悬空 0.1 mm）；</li>
+  <li>模型单位是毫米（从 CAD 导出时最容易出现英寸/毫米混用）；</li>
+  <li>切片预览逐层拖一遍，重点看首层、悬垂层、换层处；</li>
+  <li>平台是否调平、喷嘴是否有残料、耗材直径是否与切片设置一致。</li>
+</ol>
+
+<h2>常见缺陷与对策</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>现象</th><th>通常原因</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>翘边（角部离床）</td><td>首层附着不足、平台有油污、冷却太快</td><td>酒精擦平台、热床 60 ℃、首层加宽加慢、必要时加 Brim</td></tr>
+<tr><td>拉丝 / 渗料</td><td>温度偏高、回抽不足</td><td>降 5～10 ℃，增大回抽距离</td></tr>
+<tr><td>层纹明显</td><td>机械松动、速度过快、耗材受潮</td><td>紧固皮带与偏心轮，降速，烘干耗材</td></tr>
+<tr><td>孔变小 / 装配不进</td><td>热收缩与挤出胀大</td><td>CAD 里给孔加 0.2～0.3 mm 余量，或用钻头修孔</td></tr>
+<tr><td>悬垂处塌陷</td><td>无支撑、冷却不足</td><td>加支撑或改倒角，加大风扇</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="todo-block">
+  <span class="t">待补充的内容</span>
+  <ul>
+    <li>切片软件截图（参数页 + 预览页）</li>
+    <li>打印耗时、耗材用量（切片软件会直接给出，记下来很有用）</li>
+    <li>成品照片，尤其是配合处（孔、卡扣、螺纹）</li>
+    <li>失败件的照片 + 原因分析</li>
+  </ul>
+</div>
+
+<h2>反思（待补充）</h2>
+<p class="muted">待补。</p>
+
+  </article>
+  <nav class="pager" aria-label="翻页"><a class="prev" href="3.html"><span class="d">← 上一条</span><span class="l">3：3D 设计</span></a><a class="next" href="5.html"><span class="d">下一条 →</span><span class="l">5：电子焊接</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：造你所想</span>
+    <span class="spacer"></span>
+    <a href="index.html">站内目录</a>
+    <a href="https://swjtufablab.github.io/codes2things-people/" target="_blank" rel="noopener">课程 HTMLLog 索引</a>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

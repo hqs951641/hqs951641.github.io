@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STM32 上的传感器采集与控制">
+<meta name="author" content="孙启涵">
+<title>6：嵌入式计算 · 孙启涵的 HTMLLog</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · 造你所想</small></a>
+    <div class="header-spacer"></div>
+    <nav class="header-links" aria-label="站点导航">
+      <a href="index.html" class="hide-sm">目录</a>
+      <a href="7.html" class="hide-sm">中期项目</a>
+      <button class="theme-toggle" type="button" aria-label="切换浅色/深色">☾</button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="doc-banner">从代码到实物 · 造你所想 · 课程个人日志网站（HTMLLog）</p>
+  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="5.html">← 上一条：5：电子焊接</a><a class="pn next" href="7.html">下一条：7：中期创客项目 →</a></nav>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>06 嵌入式计算</span></nav>
+  <article class="prose">
+    <header class="page-head">
+      <h1>6：嵌入式计算</h1>
+      <p class="sub">STM32 上的传感器采集与控制</p>
+      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>嵌入式 / 分层架构 / 非阻塞</li></ul>
+    </header>
+    <div data-toc></div>
+<div class="callout warn"><span class="t">本节状态：待补充</span>
+<p>平台、方法、排错清单已准备好；<strong>具体的实验记录、代码、串口日志尚未填写</strong>。
+本节会记录我在实际选用的平台上完成的"传感器采集 → 判断 → 执行"闭环。</p></div>
+
+<h2>本节要交付什么</h2>
+<ul>
+  <li>一段能跑起来的固件：至少读一个传感器、控制一个执行器；</li>
+  <li>代码结构说明（分层、每个文件负责什么）；</li>
+  <li>串口日志或屏幕截图，证明它真的在工作；</li>
+  <li>一次"现象 → 排查 → 原因 → 解决"的调试记录。</li>
+</ul>
+
+<h2>平台与工具链的选择</h2>
+<p>嵌入式第一步不是写代码，是选平台。<strong>选错了不会做不出来，但会把时间浪费在环境配置上</strong>。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>路线</th><th>代表</th><th>优点</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td>Arduino 生态</td><td>Uno / ESP32</td><td>半小时能点灯，库多，社区大</td><td>抽象层厚，出问题难往下查；资源受限时很被动</td></tr>
+<tr><td>厂商 HAL / CubeMX</td><td>STM32 + HAL</td><td>图形化配引脚、生成初始化代码</td><td>代码体积大、调用链长，读懂需要时间</td></tr>
+<tr><td>标准外设库 / 寄存器</td><td>STM32 + SPL</td><td>体积小、执行直接，能看清每一行在操作哪个寄存器</td><td>要自己配时钟、自己写驱动，前期慢</td></tr>
+<tr><td>MicroPython</td><td>ESP32 / RP2040</td><td>改一行跑一次，迭代极快</td><td>实时性和微秒级时序控制较弱</td></tr>
+</tbody>
+</table>
+</div>
+<dl class="kv">
+  <dt>我的选择</dt><dd class="muted">待确定（写下平台型号与理由）</dd>
+  <dt>编译器</dt><dd class="muted">待确定</dd>
+  <dt>烧录 / 调试</dt><dd class="muted">待确定（SWD？串口？USB？）</dd>
+</dl>
+
+<h2>分层架构：为什么要分</h2>
+<p>把所有代码写进 <code>main.c</code> 也能跑，但改一个传感器就要动全身。分成三层之后，
+换硬件只改最底下一层，业务逻辑一行不动：</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>层</th><th>职责</th><th>典型内容</th><th>换硬件时要不要改</th></tr></thead>
+<tbody>
+<tr><td>芯片层</td><td>启动、时钟、外设寄存器</td><td>启动文件、时钟配置、库函数</td><td>换芯片才改</td></tr>
+<tr><td>板级驱动 BSP</td><td>把总线封装成"读温度""开泵"这样的接口</td><td><code>bsp_xxx.c/h</code></td><td>换器件才改</td></tr>
+<tr><td>应用层</td><td>阈值判断、状态机、通信协议</td><td><code>app.c</code>、参数配置头文件</td><td>基本不改</td></tr>
+</tbody>
+</table>
+</div>
+<p>判断分层做得好不好，有个简单标准：<strong>把屏幕从 1.54 寸换成 2.0 寸，需要改几个文件？</strong>
+答案应该只有 BSP 那一个。</p>
+
+<h2>不用 RTOS 也能"同时"做很多事</h2>
+<p>新手最容易写出的结构是"从头到尾执行一遍"：读传感器 → 延时 1 秒 → 刷屏 → 再延时。
+结果是按键按下去没反应、串口数据丢一半。<strong>根因是 <code>delay()</code> 占住了 CPU。</strong></p>
+<p>正确的写法是<strong>把每个慢操作切成"发起"和"取结果"两步</strong>，主循环里只做很快的事：</p>
+<pre><code>/* 每个任务内部都是：时间到了没？没到就立刻返回 */
+static void task_demo(void)
+{
+    static uint32_t t_last = 0;
+
+    if (now_ms() - t_last &lt; 100)   return;   /* 还没到，直接走 */
+    t_last = now_ms();
+
+    /* 这里放真正的周期性工作，必须很短 */
+}
+
+int main(void)
+{
+    board_init();          /* 时钟、GPIO、外设初始化 */
+    uart_init(115200);     /* 调试串口，越早越好 */
+
+    while (1) {
+        task_sensor();     /* 采集 + 更新全局数据 */
+        task_control();    /* 判断 + 驱动执行器     */
+        task_display();    /* 刷新界面（可降频）     */
+        task_uart();       /* 收命令、发数据         */
+    }
+}</code></pre>
+<div class="callout tip"><span class="t">判断标准</span>
+<p>主循环转一圈应该在<strong>微秒级</strong>。如果某次循环超过几毫秒，找出那个阻塞的地方把它拆开。
+唯一允许长时间等待的位置是初始化阶段。</p></div>
+
+<h2>调试手段（按性价比排序）</h2>
+<ol>
+  <li><strong>串口打印。</strong>最早初始化、最晚关闭。一行 <code>printf</code> 能省掉两小时猜测。
+  注意：中断里不要打印，会打乱时序。</li>
+  <li><strong>万用表。</strong>先量电压和通断，再怀疑代码。"传感器读不到"里有一半是供电或上拉的问题。</li>
+  <li><strong>GPIO 翻转 + 示波器 / 逻辑分析仪。</strong>量时序问题（I²C 无应答、单总线超时）的唯一可靠办法。</li>
+  <li><strong>调试器单步。</strong>逻辑分支不对时用；不要用它来查时序问题 —— 单步会破坏实时性。</li>
+</ol>
+
+<h2>常见坑</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>现象</th><th>大概率原因</th><th>怎么确认</th></tr></thead>
+<tbody>
+<tr><td>程序不跑 / 一上电就停</td><td>时钟没配、启动文件选错（容量型号不匹配）</td><td>点灯测试；看启动文件的 <code>Stack_Size</code> 与型号</td></tr>
+<tr><td>外设完全没反应</td><td>没开时钟（<code>RCC_APB2PeriphClockCmd</code>）</td><td>查初始化里有没有开对应总线时钟</td></tr>
+<tr><td>引脚功能不对</td><td>复用功能没重映射 / 被 JTAG 占用</td><td>查数据手册的引脚复用表；必要时关 JTAG 保留 SWD</td></tr>
+<tr><td>I²C 一直无应答</td><td>缺上拉、地址写错（7 位 vs 8 位）、器件未上电</td><td>示波器看 SCL/SDA 有没有波形，量上拉电压</td></tr>
+<tr><td>串口收到乱码</td><td>波特率不对、时钟源与波特率计算不匹配</td><td>发送固定字符串，用串口助手按不同波特率试</td></tr>
+<tr><td>按键偶尔失灵</td><td>没有消抖、扫描周期太长</td><td>加 10～20 ms 消抖 + 状态机判定短按/长按</td></tr>
+<tr><td>数据偶发跳变</td><td>ADC 参考电压不稳、采样没做平均</td><td>多次采样取中位数；检查 VDDA 与去耦</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>过程记录（待补充）</h2>
+<div class="todo-block">
+<span class="t">要填的内容</span>
+<ul>
+  <li>平台型号、开发环境、烧录方式</li>
+  <li>工程目录树，以及每个文件的职责</li>
+  <li>关键代码片段（初始化、主循环、一个完整的驱动）</li>
+  <li>编译结果（Flash / RAM 占用，警告数）</li>
+  <li>运行照片或串口日志截图</li>
+  <li>至少一次完整的排错记录</li>
+</ul>
+</div>
+
+<h2>反思（待补充）</h2>
+<p class="muted">待补。</p>
+
+  </article>
+  <nav class="pager" aria-label="翻页"><a class="prev" href="5.html"><span class="d">← 上一条</span><span class="l">5：电子焊接</span></a><a class="next" href="7.html"><span class="d">下一条 →</span><span class="l">7：中期创客项目</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：造你所想</span>
+    <span class="spacer"></span>
+    <a href="index.html">站内目录</a>
+    <a href="https://swjtufablab.github.io/codes2things-people/" target="_blank" rel="noopener">课程 HTMLLog 索引</a>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
