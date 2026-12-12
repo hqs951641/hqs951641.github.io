@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="二维图形的矢量准备与切割装配">
+<meta name="description" content="中期创客项目：从需求、参数到能跑起来的样机">
 <meta name="author" content="孙启涵">
-<title>9：激光切割 · 孙启涵的 HTMLLog</title>
+<title>9：中期创客项目 · 孙启涵的 HTMLLog</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · 造你所想</small></a>
+    <a class="brand" href="index.html"><span class="dot"></span>孙启涵的 HTMLLog<small>从代码到实物 · DIY半导体设备</small></a>
     <div class="header-spacer"></div>
     <nav class="header-links" aria-label="站点导航">
       <a href="index.html" class="hide-sm">目录</a>
@@ -23,88 +23,181 @@
 </header>
 <main>
 <div class="wrap">
-  <p class="doc-banner">从代码到实物 · 造你所想 · 课程个人日志网站（HTMLLog）</p>
-  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="8.html">← 上一条：8：PCB 设计</a><a class="pn next" href="10.html">下一条：10：设计思维 →</a></nav>
-  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>09 激光切割</span></nav>
+  <p class="doc-banner">从代码到实物 · DIY半导体设备 · 课程个人日志网站（HTMLLog）</p>
+  <nav class="topnav" aria-label="章节导航"><a class="home" href="index.html">返回首页</a><a class="pn prev" href="8.html">← 上一条：8：电机项目</a><a class="pn next" href="10.html">下一条：10：PCB 设计 →</a></nav>
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">站内目录</a><span class="sep">/</span><span>09 中期创客项目</span></nav>
   <article class="prose">
     <header class="page-head">
-      <h1>9：激光切割</h1>
-      <p class="sub">二维图形的矢量准备与切割装配</p>
-      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>DXF / 割缝 / 榫卯</li></ul>
+      <h1>9：中期创客项目</h1>
+      <p class="sub">中期创客项目：从需求、参数到能跑起来的样机</p>
+      <ul class="meta"><li><b>日期</b>2026-11 ～ 待定</li><li><b>关键词</b>中期项目 / 选题中</li><li><b>状态</b><span class="badge todo">待补充</span></li></ul>
     </header>
     <div data-toc></div>
-
 <div class="callout warn"><span class="t">本节状态：待补充</span>
-<p>矢量准备的方法和参数表已就绪；<strong>实际切割过程与成品照片尚未填写</strong>。</p></div>
+<p><strong>中期创客项目的选题还没有最终确定</strong>，所以这一节目前是完整可填写的框架：
+结构、要回答的问题、验收标准都已定义好，缺的是真实内容。
+选题确定后，按下面每一节的提示替换掉占位段落即可。</p></div>
 
-<h2>本节要交付什么</h2>
-<ul>
-  <li>一份可直接切割的矢量文件（DXF / SVG），闭合、无重叠线；</li>
-  <li>切割参数记录（材料、厚度、功率、速度、次数）；</li>
-  <li>装配起来的实物照片，以及"切歪了/切穿了"的失败件。</li>
-</ul>
+<h2>团队介绍</h2>
+<dl class="kv">
+  <dt>形式</dt><dd class="muted">个人独立完成 / 小组合作（待确定）</dd>
+  <dt>成员与分工</dt><dd class="muted">待填写：姓名 — 负责的部分（结构 / 电路 / 软件 / 文档）</dd>
+</dl>
 
-<h2>从图形到矢量：我在这一步用的方法</h2>
-<p>激光切割/雕刻最难的不是机器，而是<strong>把一张图变成"机器能走的路径"</strong>。
-位图（JPG/PNG）不能直接切，必须先转成矢量轮廓。手工描图慢且不准，所以我用 Python 做：
-读入图片 → 二值化 → 提取轮廓 → 简化折线 → 输出 DXF。</p>
-<pre><code># 大致流程（Python + OpenCV / Pillow）
-img  = 读入图片()
-mask = 二值化(img, 阈值)              # 只留下"要切"的区域
-cont = 提取轮廓(mask)                  # 每条轮廓必须闭合
-cont = 简化(cont, 容差=0.5px)          # 点太密机器会跑很久
-写DXF(cont, 单位="mm", 比例=实际尺寸/图像尺寸)</code></pre>
-<div class="callout tip"><span class="t">关键一步：定比例</span>
-<p>代码里一定要有"一个像素等于多少毫米"的显式换算。我习惯先在图上画一条已知长度的标尺线，
-用它的像素长度反推比例，而不是假设 96 DPI —— 后者几乎是错的。</p></div>
+<h2>项目介绍</h2>
+<dl class="kv">
+  <dt>项目名称</dt><dd class="muted">待定</dd>
+  <dt>日期</dt><dd class="muted">2026-11 ～ 待定</dd>
+  <dt>团队</dt><dd class="muted">个人 / 小组成员与分工待填写</dd>
+  <dt>一句话介绍</dt><dd class="muted">它是什么、解决谁的什么问题（一句话说不清，说明还没想清楚）</dd>
+  <dt>技术跨度</dt><dd class="muted">3D 打印 / 激光切割 / 嵌入式 / PCB / 其他（勾选实际用到的）</dd>
+</dl>
 
-<h2>切割参数（需按机器实测）</h2>
-<p>不同机器功率差别很大，下表是<strong>起始参考值</strong>，每次新材料都要先做小块试切：</p>
+<h2>从"想法"到"参数"</h2>
+<p>这一节是整个项目最容易被跳过、但最决定成败的一步。"做个好东西"没法写进图纸和代码，必须翻译成可执行、可验收的指标。
+左边是人的语言，右边必须是能测量的数字。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>材料</th><th>厚度</th><th>功率</th><th>速度</th><th>次数</th></tr></thead>
+<thead><tr><th>用户语言（我要它……）</th><th>可执行的指标</th><th>失效保护（出错时怎么办）</th></tr></thead>
 <tbody>
-<tr><td>椴木层板</td><td>3 mm</td><td>70 %</td><td>12 mm/s</td><td>1</td></tr>
-<tr><td>椴木层板</td><td>5 mm</td><td>85 %</td><td>6 mm/s</td><td>2</td></tr>
-<tr><td>亚克力（透明）</td><td>3 mm</td><td>60 %</td><td>10 mm/s</td><td>1</td></tr>
-<tr><td>瓦楞纸板（打样用）</td><td>3 mm</td><td>25 %</td><td>25 mm/s</td><td>1</td></tr>
+<tr><td class="muted">示例：别把我东西弄坏</td><td class="muted">示例：超过 60 ℃ 立刻断电</td><td class="muted">示例：传感器故障时进入安全态，而不是继续输出</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
 </tbody>
 </table>
 </div>
-<div class="callout warn"><span class="t">试切是必须的</span>
-<p>同一块材料的不同区域、镜片干净程度、气压都会影响结果。先切一个 10 mm × 10 mm 的方框，
-量一下实际尺寸，得到<strong>割缝宽度（kerf）</strong>，再用它修正所有配合尺寸 —— 这是能不能"卡进去"的关键。</p></div>
+<div class="callout tip"><span class="t">一个自检问题</span>
+<p>如果只看"可执行的指标"这一列，一个陌生人能不能做出同样的行为？如果不能，说明指标里还有模糊词
+（"合适的时候""不要太久"）。</p></div>
 
-<h2>设计上的几个经验</h2>
-<ul>
-  <li><strong>割缝补偿</strong>：3 mm 板通常割缝 0.1～0.2 mm。做榫卯时，凸边加半个割缝、凹槽减半个割缝，
-  或者简单点：凹槽按 3.0 mm 画、凸边按 3.15 mm 画，实测再调。</li>
-  <li><strong>最小特征</strong>：不要设计比板厚还细的悬臂，木板一切就断。</li>
-  <li><strong>圆角</strong>：内直角在切割件上会成为应力集中点，尽量改成 R1 以上圆角。</li>
-  <li><strong>排版</strong>：零件之间留 3～5 mm，太近会互相烤焦；先排大件再填小件。</li>
-  <li><strong>图层分工</strong>：切割、雕刻、划线放不同图层，机器的参数按图层设置。</li>
-</ul>
+<h2>问题陈述</h2>
+<pre><code>[谁] 在 [什么场景] 下，因为 [什么障碍]，无法 [达成什么目标]。
+现在的做法是 [替代方案]，它的缺点是 [具体的代价]。</code></pre>
+<p class="muted">待填写。这句话的作用是：把"我想做个东西"变成"我在解决一个具体问题"。
+它同时决定了技术方向 —— 如果替代方案的缺点可以被简单绕过，这个项目就还不值得做。</p>
 
+<h2>系统方案</h2>
 <div class="todo-block">
-<span class="t">待补充的内容</span>
+<span class="t">待补充：一张系统框图</span>
 <ul>
-  <li>设计文件的截图（矢量预览 + 排版）</li>
-  <li>试切方框的照片与实测尺寸（算出的割缝值）</li>
-  <li>切割过程照片、成品装配照片</li>
-  <li>失败件与原因（切不透 / 烧焦 / 尺寸偏）</li>
+  <li>输入（传感器 / 用户操作）→ 处理（主控 / 逻辑）→ 输出（执行器 / 显示）</li>
+  <li>每条连线上标出接口类型：GPIO / ADC / I²C / SPI / UART / 无线</li>
+  <li>供电部分单独画：几节电池、几伏、电流够不够</li>
+</ul>
+</div>
+<p>画法建议：先用纸笔，别一上来就用绘图软件。框图画不清，通常不是画图能力的问题，是方案还没定。</p>
+
+<h2>物料清单（BOM）</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>类别</th><th>器件 / 材料</th><th>数量</th><th>作用</th><th>备注（采购渠道、价格、替代品）</th></tr></thead>
+<tbody>
+<tr><td>主控</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>传感器</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>执行器</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>结构件</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>电源</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">BOM 的意义不只是买料：它能暴露"这个方案是不是贵得离谱/复杂得没必要"。
+写完之后回头看一眼总价和总件数，往往会改方案。</p>
+
+<h2>制作的过程</h2>
+<p>按下面的阶段写，每个阶段都要有<strong>可验收的中间产物</strong>和照片。写"完成设计"没有意义，
+写"第 3 版外壳把屏幕开窗从 34 mm 改成 33.2 mm，因为原尺寸压到了排线"才有意义。</p>
+
+<ol class="steps">
+  <li><h4>方案确定与关键假设验证</h4>
+  <p>先用最便宜的方式验证最大的风险点：可能是电路能不能通、结构强度够不够、传感器读数稳不稳。
+  这个阶段允许"丑"，不允许"没结论"。</p>
+  <p class="muted">记录待填写：验证了什么、结论是什么、照片。</p></li>
+
+  <li><h4>结构设计与加工</h4>
+  <p>建模 → 检查装配/干涉 → 打印或切割 → 试装。关键尺寸的来源要写清楚：哪个是量出来的，哪个是试出来的。</p>
+  <p class="muted">记录待填写：模型截图、加工参数、试装照片。</p></li>
+
+  <li><h4>电路与焊接</h4>
+  <p>面包板验证 → 洞洞板/PCB → 上电测试。上电前一定先量电源对地是否短路。</p>
+  <p class="muted">记录待填写：接线图、焊点照片、上电测试读数。</p></li>
+
+  <li><h4>软件与调试</h4>
+  <p>先跑通最小闭环（一个输入 + 一个输出），再加功能。<strong>每加一个功能就提交一次代码</strong>。</p>
+  <p class="muted">记录待填写：代码结构、编译结果、运行日志。</p></li>
+
+  <li><h4>整机联调</h4>
+  <p>把各部分装到一起，连续运行一段时间。故事件记录：跑了多久、中间出了什么问题。</p>
+  <p class="muted">记录待填写：连续运行时长、出现的问题与处理。</p></li>
+</ol>
+
+<h2>遇到的问题和解决过程</h2>
+<p>这一节是整章最有价值的部分 —— <strong>别人能从你的失败里学到的东西，比从你的成功里学到的多得多</strong>。
+每个问题按四段写：现象 / 怎么排查的 / 真正的原因 / 怎么解决。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>现象</th><th>排查过程</th><th>真正的原因</th><th>解决</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>2</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>3</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout info"><span class="t">写这一节的诀窍</span>
+<p>当时觉得丢脸的失误，恰恰是最有用的内容。比如"改了引脚没更新接线表，导致一根线虚接调了两小时"，
+这句话能帮下一个人省两小时。</p></div>
+
+<h2>成果演示</h2>
+<div class="todo-block">
+<span class="t">待补充：能证明它真的工作的证据</span>
+<ul>
+  <li>整机照片（正面 / 内部 / 通电状态）</li>
+  <li>关键动作的照片或视频（GIF / MP4 放在 <code>files/</code> 目录）</li>
+  <li>运行数据（连续运行多久、误差多大、读数范围）</li>
+  <li>设计文件：模型、原理图、源码（放 <code>projects/</code> 目录）</li>
 </ul>
 </div>
 
-<h2>反思（待补充）</h2>
-<p class="muted">待补。</p>
+<h2>已知不足与下一步</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>不足</th><th>影响</th><th>下一步怎么改</th></tr></thead>
+<tbody>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>　</td><td>　</td><td>　</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">一个项目如果写不出"不足"，通常不是因为它完美，而是因为还没被别人用过。</p>
+
+<h2>反思</h2>
+<p class="muted">待填写。建议回答三个问题：</p>
+<ol>
+  <li>如果重做一次，我会在哪一步做出完全不同的决定？为什么？</li>
+  <li>哪一部分花的时间远超预期？是我低估了什么？</li>
+  <li>这个项目里，有什么经验可以迁移到下一个作品？</li>
+</ol>
+
+<h2>提交前自检</h2>
+<ul>
+  <li>[ ] 问题陈述能用一句话说清"谁、什么场景、什么障碍"</li>
+  <li>[ ] 每个需求都有对应的可测量指标和失效保护</li>
+  <li>[ ] 系统框图能解释清楚每个模块的作用和接口</li>
+  <li>[ ] BOM 与实际采购一致（含替代品）</li>
+  <li>[ ] 制作过程有照片，不是只有结论</li>
+  <li>[ ] 至少记录了三个真实问题，每个都有"真正的原因"</li>
+  <li>[ ] 成果有可验证的证据（照片 / 视频 / 数据）</li>
+  <li>[ ] 设计文件已放进仓库，路径写在页面上</li>
+</ul>
 
   </article>
-  <nav class="pager" aria-label="翻页"><a class="prev" href="8.html"><span class="d">← 上一条</span><span class="l">8：PCB 设计</span></a><a class="next" href="10.html"><span class="d">下一条 →</span><span class="l">10：设计思维</span></a></nav>
+  <nav class="pager" aria-label="翻页"><a class="prev" href="8.html"><span class="d">← 上一条</span><span class="l">8：电机项目</span></a><a class="next" href="10.html"><span class="d">下一条 →</span><span class="l">10：PCB 设计</span></a></nav>
 </div>
 </main>
 <footer class="site-footer">
   <div class="inner">
-    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：造你所想</span>
+    <span>© 2026 孙启涵 · 2026 秋 · 从代码到实物：DIY半导体设备</span>
     <span class="spacer"></span>
     <a href="index.html">站内目录</a>
     <a href="https://swjtufablab.github.io/codes2things-people/" target="_blank" rel="noopener">课程 HTMLLog 索引</a>
