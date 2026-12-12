@@ -7,6 +7,20 @@
 
 ---
 
+## 0. 最快路径（四步，不用敲命令）
+
+1. **双击 `1-填写个人信息.bat`** → 输入学号、专业班级，回车；
+2. **在 GitHub 建一个空仓库**：<https://github.com/new>，名字填 `<你的用户名>.github.io`，
+   **不要勾** README / .gitignore / License；
+3. **双击 `2-一键推送到GitHub.bat`** → 输入你的 GitHub 用户名 → 等它推送完成；
+   第一次会弹出浏览器登录窗口，登录并授权即可；
+4. 打开 `<仓库地址>/settings/pages`，**Source** 选 `Deploy from a branch`，
+   **Branch** 选 `main` + `/ (root)`，点 **Save**。等 1~2 分钟，访问 `https://<你的用户名>.github.io/`。
+
+下面第 2~3 节是同样的步骤的详细版（含原理和排错）。
+
+---
+
 ## 1. 目录结构
 
 ```
@@ -20,7 +34,11 @@
 ├─ files/                成品文件（固件、模型、照片、视频）—— 目前为空，按需放
 ├─ projects/             项目源码与设计文件，按项目分目录 —— 目前为空，按需放
 ├─ README.md             本文件
-└─ TODO.md               还需要补充的内容清单
+├─ TODO.md               还需要补充的内容清单
+├─ 1-填写个人信息.bat      双击运行：填写学号 / 专业班级
+├─ 2-一键推送到GitHub.bat  双击运行：提交并推送到 GitHub
+├─ set-profile.ps1       上面第 1 个 bat 调用的脚本
+└─ deploy.ps1            上面第 2 个 bat 调用的脚本
 ```
 
 章节对照：
@@ -87,7 +105,8 @@ git commit -m "docs: 补充第 6 章嵌入式实验记录"
 git push
 ```
 
-也可以直接运行本仓库附带的脚本，它会问你用户名并自动配好 remote：
+更省事：直接**双击 `2-一键推送到GitHub.bat`**，在弹出的窗口里输入用户名，
+它会自动提交、配好 remote 并推送。等价的手动命令是：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1
@@ -104,7 +123,8 @@ powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 
 ### 3.4 提交前需要改的两个地方
 
-- [ ] `0.html` 里的 **学号** 和 **专业班级**（现在写的是"待填写"）；
+- [ ] `0.html` 里的 **学号** 和 **专业班级**：双击 `1-填写个人信息.bat`，按提示输入即可
+      （脚本只会改这两个字段，其它内容不动）；
 - [ ] 确认本机的提交邮箱是你的 GitHub 邮箱，否则 GitHub 上的提交不显示你的头像：
 
 ```powershell
