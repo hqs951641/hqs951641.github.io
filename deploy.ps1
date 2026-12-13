@@ -91,7 +91,31 @@ $branch = (git rev-parse --abbrev-ref HEAD).Trim()
 Write-Host ""
 Write-Host "正在推送分支 $branch ..." -ForegroundColor Cyan
 Write-Host "（第一次推送会弹出 GitHub 登录窗口，在浏览器里点授权即可）" -ForegroundColor DarkGray
+# 推送前先尝试与远端同步：网络不通时跳过，不阻塞
+Write-Host "正在检查远端 ..." -ForegroundColor DarkGray
+git fetch origin 2>&1 | Out-Null
+if ($LASTEXITCODE -eq 0) {
+    $behind = 0
+    try { $behind = [int](git rev-list --count "$branch..origin/$branch" 2>$null) } catch { $behind = 0 }
+    if ($behind -gt 0) {
+        Write-Host "远端有 $behind 个新提交，先 rebase 对齐 ..." -ForegroundColor Yellow
+        git pull --rebase --autostash origin $branch
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "rebase 失败，请把上面的红字发给我。" -ForegroundColor Red
+            exit 1
+        }
+    }
+} else {
+    Write-Host "连不上 GitHub，跳过同步，直接尝试推送。" -ForegroundColor DarkGray
+}
+
 git push -u origin $branch
+if ($LASTEXITCODE -ne 0) {
+    Write-Host ""
+    Write-Host "推送失败。若是网络问题（github.com 连不上），等一会儿再双击本脚本即可；" -ForegroundColor Yellow
+    Write-Host "若是提示 'remote contains work'，说明远端有新提交，脚本已自动尝试 rebase，失败才会到这里。" -ForegroundColor Yellow
+    exit 1
+}
 
 Write-Host ""
 Write-Host "推送完成。" -ForegroundColor Green
