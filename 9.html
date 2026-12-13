@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="中期创客项目：从需求、参数到能跑起来的样机">
+<meta name="description" content="ESP32-C3 触摸屏主控板：从选型到原理图 V2">
 <meta name="author" content="孙启涵">
 <title>9：中期创客项目 · 孙启涵的 HTMLLog</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -29,167 +29,367 @@
   <article class="prose">
     <header class="page-head">
       <h1>9：中期创客项目</h1>
-      <p class="sub">中期创客项目：从需求、参数到能跑起来的样机</p>
-      <ul class="meta"><li><b>日期</b>2026-11 ～ 待定</li><li><b>关键词</b>中期项目 / 选题中</li><li><b>状态</b><span class="badge todo">待补充</span></li></ul>
+      <p class="sub">ESP32-C3 触摸屏主控板：从选型到原理图 V2</p>
+      <ul class="meta"><li><b>日期</b>2026-11 ～ 2026-12</li><li><b>关键词</b>ESP32-C3 / 原理图 / 触摸屏主控板</li><li><b>状态</b><span class="badge wip">进行中</span></li></ul>
     </header>
     <div data-toc></div>
-<div class="callout warn"><span class="t">本节状态：待补充</span>
-<p><strong>中期创客项目的选题还没有最终确定</strong>，所以这一节目前是完整可填写的框架：
-结构、要回答的问题、验收标准都已定义好，缺的是真实内容。
-选题确定后，按下面每一节的提示替换掉占位段落即可。</p></div>
-
-<h2>团队介绍</h2>
-<dl class="kv">
-  <dt>形式</dt><dd class="muted">个人独立完成 / 小组合作（待确定）</dd>
-  <dt>成员与分工</dt><dd class="muted">待填写：姓名 — 负责的部分（结构 / 电路 / 软件 / 文档）</dd>
-</dl>
+<div class="callout tip"><span class="t">本节状态：原理图已完成（V2），PCB 与实物待补</span>
+<p>这一章记录我设计中期的硬件作品：一块<strong>自己画的 ESP32-C3 触摸屏主控板</strong>。
+原理图已经画到 V2 并完成自查，PCB 布线、打样、焊接与联调还没做 —— 那部分是下面明确标出来的待补项。</p>
+</div>
 
 <h2>项目介绍</h2>
 <dl class="kv">
-  <dt>项目名称</dt><dd class="muted">待定</dd>
-  <dt>日期</dt><dd class="muted">2026-11 ～ 待定</dd>
-  <dt>团队</dt><dd class="muted">个人 / 小组成员与分工待填写</dd>
-  <dt>一句话介绍</dt><dd class="muted">它是什么、解决谁的什么问题（一句话说不清，说明还没想清楚）</dd>
-  <dt>技术跨度</dt><dd class="muted">3D 打印 / 激光切割 / 嵌入式 / PCB / 其他（勾选实际用到的）</dd>
+  <dt>项目名称</dt><dd>ESP32-C3 触摸屏主控板（原理图 V2）</dd>
+  <dt>一句话</dt><dd>一块能用<strong>一根 USB-C 线</strong>供电、烧录、看串口的 ESP32-C3 主控板，
+  板载 SPI TFT 屏接口、电容触摸 I2C、PWM 背光与扩展接口，把"芯片 + 屏 + 电源 + 接口"整合到一张板子上。</dd>
+  <dt>日期</dt><dd>2026-11 ～ 2026-12（原理图完成）</dd>
+  <dt>团队</dt><dd>个人独立完成（若为小组作业，此处补充成员与分工）</dd>
+  <dt>技术跨度</dt><dd>电路设计（原理图）+ 选型 + 嵌入式（待做）+ PCB（待做）</dd>
 </dl>
 
-<h2>从"想法"到"参数"</h2>
-<p>这一节是整个项目最容易被跳过、但最决定成败的一步。"做个好东西"没法写进图纸和代码，必须翻译成可执行、可验收的指标。
-左边是人的语言，右边必须是能测量的数字。</p>
+<h2>为什么是 ESP32-C3</h2>
+<p>选型这一步花的时间比想象中多。核心要求是：<strong>能跑图形界面、带无线、开发链路越短越好</strong>
+（不想再为了烧个程序去找烧录器和一堆杜邦线）。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>用户语言（我要它……）</th><th>可执行的指标</th><th>失效保护（出错时怎么办）</th></tr></thead>
+<thead><tr><th>方案</th><th>优势</th><th>代价</th><th>结论</th></tr></thead>
 <tbody>
-<tr><td class="muted">示例：别把我东西弄坏</td><td class="muted">示例：超过 60 ℃ 立刻断电</td><td class="muted">示例：传感器故障时进入安全态，而不是继续输出</td></tr>
-<tr><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td><strong>ESP32-C3</strong>（FN4）</td><td>RISC-V 32 位 · 160 MHz · 400 KB SRAM · 内置 4 MB Flash ·
+Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5×5 mm</td>
+<td>单核，不能外挂 PSRAM，大图刷新吃力</td><td>✅ 选它</td></tr>
+<tr><td>ESP32-S3</td><td>双核、可外挂 PSRAM、支持摄像头</td><td>封装更大、成本更高，当前用不到它的算力</td><td>备选，下一版考虑</td></tr>
+<tr><td>STM32F103</td><td>生态成熟、资料多、寄存器清楚</td><td>没有无线，需要额外的 ST-Link 烧录</td><td>✗</td></tr>
+<tr><td>RP2040</td><td>便宜、PIO 灵活</td><td>没有无线，要额外加 WiFi 模块</td><td>✗</td></tr>
 </tbody>
 </table>
 </div>
-<div class="callout tip"><span class="t">一个自检问题</span>
-<p>如果只看"可执行的指标"这一列，一个陌生人能不能做出同样的行为？如果不能，说明指标里还有模糊词
-（"合适的时候""不要太久"）。</p></div>
+<div class="callout info"><span class="t">选型的决定性因素</span>
+<p>ESP32-C3 的 <strong>USB Serial/JTAG</strong>：D+/D- 直接接到 IO18/IO19，写代码、烧录、看日志全部走同一根 Type-C 线，
+板上不需要再放 USB 转串口芯片（CH340/CP2102）。少一颗芯片、少一处故障点、少一个驱动。</p></div>
 
-<h2>问题陈述</h2>
-<pre><code>[谁] 在 [什么场景] 下，因为 [什么障碍]，无法 [达成什么目标]。
-现在的做法是 [替代方案]，它的缺点是 [具体的代价]。</code></pre>
-<p class="muted">待填写。这句话的作用是：把"我想做个东西"变成"我在解决一个具体问题"。
-它同时决定了技术方向 —— 如果替代方案的缺点可以被简单绕过，这个项目就还不值得做。</p>
-
-<h2>系统方案</h2>
-<div class="todo-block">
-<span class="t">待补充：一张系统框图</span>
-<ul>
-  <li>输入（传感器 / 用户操作）→ 处理（主控 / 逻辑）→ 输出（执行器 / 显示）</li>
-  <li>每条连线上标出接口类型：GPIO / ADC / I²C / SPI / UART / 无线</li>
-  <li>供电部分单独画：几节电池、几伏、电流够不够</li>
-</ul>
+<h2>需求 → 参数</h2>
+<p>"做一块好用的主控板"没法画进原理图，必须翻译成具体的器件和引脚：</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>需求</th><th>实现方式</th><th>在原理图里的体现</th></tr></thead>
+<tbody>
+<tr><td>能跑图形界面</td><td>SPI 接口 TFT 屏</td><td>LCD-SCK / LCD-MOSI / LCD-DC / LCD-CS / LCD-RST 五根线</td></tr>
+<tr><td>能触摸交互</td><td>电容触摸控制器，I²C</td><td>T-SDA / T-SCL + T-IRQ（中断）+ T-RST（复位）</td></tr>
+<tr><td>亮度可调</td><td>NPN 三极管 + PWM 调光</td><td>BL+ → R17 1K → U6（S8050）基极；LEDK → R16 2R → GND</td></tr>
+<tr><td>一根线开发</td><td>USB-C：供电 + USB 2.0 差分</td><td>CN1：+5V / GND / USB_D+ / USB_D-</td></tr>
+<tr><td>稳定 3.3 V 供电</td><td>LDO 降压，输入输出各 10 µF</td><td>LDO（VIN/VSS/CE/NC/VOUT）+ C9 / C10 10 µF</td></tr>
+<tr><td>能进下载模式</td><td>IO9 上拉 + 按键拉低</td><td>R2 10K 上拉，SW14（TS-1088）按键接地</td></tr>
+<tr><td>可扩展</td><td>PH1.25 座 + FPC</td><td>CN2（4P）、U7（6P）、FPC1（4P，引出 IO0/IO1 的 I²C）</td></tr>
+</tbody>
+</table>
 </div>
-<p>画法建议：先用纸笔，别一上来就用绘图软件。框图画不清，通常不是画图能力的问题，是方案还没定。</p>
+
+<h2>系统框图</h2>
+<figure>
+<svg viewBox="0 0 900 430" role="img" aria-label="ESP32-C3 主控板系统框图">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+    </marker>
+    <style>
+      .b2  { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.2; }
+      .m2  { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+      .t2  { fill: var(--ink); font: 600 13px var(--sans); }
+      .s2  { fill: var(--muted); font: 500 10.5px var(--sans); }
+      .l2  { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+      .n2  { fill: var(--muted); font: 600 10px var(--sans); }
+    </style>
+  </defs>
+
+  <!-- 左列 -->
+  <rect class="b2" x="20" y="40" width="170" height="64" rx="9"/>
+  <text class="t2" x="34" y="64">USB-C（CN1）</text>
+  <text class="s2" x="34" y="82">+5V / GND / D+ / D-</text>
+
+  <rect class="b2" x="20" y="124" width="170" height="64" rx="9"/>
+  <text class="t2" x="34" y="148">LDO 5V → 3.3V</text>
+  <text class="s2" x="34" y="166">C9 / C10 = 10 µF</text>
+
+  <rect class="b2" x="20" y="208" width="170" height="64" rx="9"/>
+  <text class="t2" x="34" y="232">按键 SW14</text>
+  <text class="s2" x="34" y="250">IO9 上拉 · R2 10K</text>
+
+  <rect class="b2" x="20" y="292" width="170" height="82" rx="9"/>
+  <text class="t2" x="34" y="316">扩展接口</text>
+  <text class="s2" x="34" y="334">CN2 PH1.25-4P</text>
+  <text class="s2" x="34" y="349">U7 PH1.25-6P</text>
+  <text class="s2" x="34" y="364">FPC1 4P（IO0/IO1）</text>
+
+  <!-- 主控 -->
+  <rect class="m2" x="300" y="40" width="280" height="334" rx="14"/>
+  <text x="440" y="74" text-anchor="middle" style="fill:var(--accent-ink);font:800 18px var(--sans)">ESP32-C3FN4</text>
+  <text class="s2" x="440" y="94" text-anchor="middle">RISC-V 32 位 · 160 MHz</text>
+  <text class="s2" x="440" y="111" text-anchor="middle">400 KB SRAM · 内置 4 MB Flash</text>
+  <line x1="325" y1="124" x2="555" y2="124" stroke="var(--accent)" stroke-opacity=".35"/>
+  <text class="s2" x="440" y="146" text-anchor="middle">Wi-Fi 802.11 b/g/n + BLE 5</text>
+  <text class="s2" x="440" y="165" text-anchor="middle">USB Serial/JTAG（IO18 / IO19）</text>
+  <text class="s2" x="440" y="184" text-anchor="middle">QFN32 5×5 mm · EP(33) 接 GND</text>
+  <line x1="325" y1="198" x2="555" y2="198" stroke="var(--accent)" stroke-opacity=".35"/>
+  <text class="s2" x="440" y="220" text-anchor="middle">最小系统</text>
+  <text class="s2" x="440" y="239" text-anchor="middle">X1 40 MHz + 12 pF × 2</text>
+  <text class="s2" x="440" y="258" text-anchor="middle">CHIP_EN：R14 10K + C29 104</text>
+  <text class="s2" x="440" y="277" text-anchor="middle">去耦：104 / 105 / 106 / 103</text>
+  <text class="s2" x="440" y="300" text-anchor="middle" style="fill:var(--amber)">RF：L2（RFECA3216060A1T）+ 天线</text>
+  <text class="s2" x="440" y="322" text-anchor="middle">SPI Flash：W25Q128JVSIQ（16 MB）</text>
+  <text class="s2" x="440" y="348" text-anchor="middle" style="fill:var(--muted)">单核，无 PSRAM</text>
+
+  <!-- 右列 -->
+  <rect class="b2" x="650" y="40" width="230" height="78" rx="9"/>
+  <text class="t2" x="664" y="64">TFT 彩屏（SPI）</text>
+  <text class="s2" x="664" y="82">SCK / MOSI / DC / CS / RST</text>
+  <text class="s2" x="664" y="99">LCD-DC · LCD-CS · LCD-RST</text>
+
+  <rect class="b2" x="650" y="138" width="230" height="78" rx="9"/>
+  <text class="t2" x="664" y="162">电容触摸（I²C）</text>
+  <text class="s2" x="664" y="180">T-SDA / T-SCL（上拉 2.2K）</text>
+  <text class="s2" x="664" y="197">T-IRQ 中断 · T-RST 复位</text>
+
+  <rect class="b2" x="650" y="236" width="230" height="78" rx="9"/>
+  <text class="t2" x="664" y="260">背光驱动</text>
+  <text class="s2" x="664" y="278">S8050（U6）+ R17 1K 基极</text>
+  <text class="s2" x="664" y="295">LEDK 经 R16 2R 限流 → PWM</text>
+
+  <!-- 连线 -->
+  <path class="l2" d="M105 104 V124"/>
+  <path class="l2" d="M190 156 H300" marker-end="url(#a2)"/>
+  <text class="n2" x="245" y="149" text-anchor="middle">3V3</text>
+  <path class="l2" d="M190 72 H300" marker-end="url(#a2)"/>
+  <text class="n2" x="245" y="65" text-anchor="middle">+5V / USB D±</text>
+  <path class="l2" d="M190 240 H300" marker-end="url(#a2)"/>
+  <text class="n2" x="245" y="233" text-anchor="middle">BOOT</text>
+  <path class="l2" d="M190 333 H300" marker-end="url(#a2)"/>
+  <text class="n2" x="245" y="326" text-anchor="middle">I²C / IO</text>
+  <path class="l2" d="M580 79 H650" marker-end="url(#a2)"/>
+  <text class="n2" x="615" y="72" text-anchor="middle">SPI</text>
+  <path class="l2" d="M580 177 H650" marker-end="url(#a2)"/>
+  <text class="n2" x="615" y="170" text-anchor="middle">I²C</text>
+  <path class="l2" d="M580 275 H650" marker-end="url(#a2)"/>
+  <text class="n2" x="615" y="268" text-anchor="middle">PWM</text>
+</svg>
+<figcaption>图 1 · 主控板系统框图（依据 原理图 V2 整理）。左侧为供电与接口，中间为 ESP32-C3 最小系统，
+右侧为屏幕、触摸与背光。</figcaption>
+</figure>
+
+<h2>原理图精读</h2>
+<p>下面是我在画完 V2 之后，逐个模块回头核对的内容。这一步比"画"更重要 ——
+图能通电不代表设计正确，很多问题是画的时候顺手就埋下的。</p>
+
+<h3>1. 电源：5 V 进来，3.3 V 出去</h3>
+<ul>
+  <li>USB-C 提供 <code>+5V</code>，经 LDO（VIN → VOUT）降到 <code>3V3</code>；</li>
+  <li>LDO 的 <code>CE</code> 脚要接高电平（或经分压），<code>NC</code> 悬空；</li>
+  <li>输入、输出各并一颗 <strong>10 µF</strong>（C9 / C10），稳压器才不会自激振荡；</li>
+  <li>ESP32-C3 的 Wi-Fi 发射瞬间电流会冲到几百 mA，LDO 的额定电流要留足余量。</li>
+</ul>
+
+<h3>2. 主控最小系统</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>部分</th><th>器件</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>主控</td><td>ESP32-C3FN4（QFN32）</td><td>第 33 脚 <code>EP</code> 是裸露焊盘，既是地也是散热片，必须接 GND 并多打过孔</td></tr>
+<tr><td>晶振</td><td>X1 40 MHz + C25/C26 12 pF</td><td>负载电容按晶振规格选；走线尽量短，晶振下方不走其他信号</td></tr>
+<tr><td>复位</td><td>R14 10K 上拉 + C29 104 到地</td><td>RC 形成上电延时复位，避免电源爬升期间芯片乱跑</td></tr>
+<tr><td>下载模式</td><td>R2 10K 上拉 + SW14 按键到地</td><td>上电时 IO9 为低 → 进下载模式；正常运行时靠上拉保持高</td></tr>
+<tr><td>去耦</td><td>C21 104 / C22 106 / C23 105 / C24 103</td><td>分别对应 VDD3P3 / VDD3P3_RTC / VDD3P3_CPU / VDD_SPI / VDDA，越靠近引脚越好</td></tr>
+<tr><td>射频</td><td>L2（RFECA3216060A1T）</td><td>天线匹配网络，PCB 上要按参考设计留净空区，天线下方禁止铺铜</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3. 屏幕：SPI 五线 + 背光</h3>
+<p>数据用 SPI（SCK / MOSI），控制用三根独立 GPIO：<code>LCD-DC</code>（命令/数据选择）、
+<code>LCD-CS</code>（片选）、<code>LCD-RST</code>（硬复位）。</p>
+<p>背光没有直接挂在 IO 上，而是走了三极管：</p>
+<pre><code>BL+ ── R17 (1K) ──┬── U6 (S8050) 基极
+                   │
+3V3 ── 屏背光 LED ── LEDK ── R16 (2R) ── C-E ── GND</code></pre>
+<ul>
+  <li><strong>为什么用三极管</strong>：屏背光几十毫安，远超 GPIO 的驱动能力，直接接会烧 IO；</li>
+  <li><strong>R16（2R）的作用</strong>是限流，阻值很小但有实际功耗，选型时要看封装功率；</li>
+  <li><strong>R17（1K）</strong>限制基极电流；用 PWM 驱动基极就能无级调亮度。</li>
+</ul>
+
+<h3>4. 触摸：I²C 四线</h3>
+<p><code>T-SDA</code> / <code>T-SCL</code> 上拉到 3V3（R60 / R61 = <strong>2.2 K</strong>），
+另有 <code>T-IRQ</code> 中断和 <code>T-RST</code> 复位。中断的意义是：不用一直轮询，手指按下的瞬间才唤醒处理。</p>
+<div class="callout warn"><span class="t">一个要确认的点</span>
+<p>常见的 I²C 上拉是 <strong>4.7 K</strong>，这里用了 2.2 K，属于偏强的取值：速度快、抗干扰好，
+但静态电流更大、对端器件的灌电流能力也可能不够。<strong>如果实测通信不稳，先换回 4.7 K 试试</strong>；
+如果是排线较长，保留 2.2 K 更保险。</p></div>
+
+<h3>5. 接口</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>位号</th><th>型号 / 规格</th><th>引脚</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>CN1</td><td>USB Type-C 座（26 脚）</td><td>+5V / GND / USB_D+ / USB_D-</td><td>供电 + 烧录 + 串口</td></tr>
+<tr><td>CN2</td><td>PH1.25-WT-04（4P）</td><td>GND / +5V / 2 路信号</td><td>外接模块（电池或传感器）</td></tr>
+<tr><td>U7</td><td>PH1.25-WT-06（6P）</td><td>GND / 3V3 / IO5 / IO20 / IO21 …</td><td>扩展排针</td></tr>
+<tr><td>FPC1</td><td>HC-FPC-05-09-4RLTAG（4P）</td><td>IO1_I2C_SCL / IO0_I2C_SDA / 3V3 / GND</td><td>把 I²C 引到柔性排线</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>6. 存储</h3>
+<p>原理图里画了一颗 <strong>W25Q128JVSIQ（16 MB SPI Flash，U3）</strong>，接在
+<code>FLASH_SPICS0</code> / <code>FLASH_SPICLK</code> / <code>FLASH_SPID</code> / <code>FLASH_SPIQ</code> 上。</p>
+<div class="callout danger"><span class="t">这一处需要重点核对</span>
+<p>ESP32-C3<strong>FN4</strong> 是内置 4 MB Flash 的型号，外部再挂一颗 16 MB 的 SPI Flash 会和内部 Flash
+抢同一组 SPI 引脚。<strong>要么改成外置 Flash 的方案（选不带内置 Flash 的型号），要么把 U3 标为不焊接（DNP）</strong>。
+这一点必须在打样前确认，否则板子回来会起不来。</p></div>
+
+<h2>引脚 / 网络分配</h2>
+<p>下表是从原理图里整理出来的网络名。具体对应到哪个 GPIO，以 PCB 网表为准（待核对后填入）。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>网络名</th><th>功能</th><th>ESP32-C3 引脚</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>USB_D+ / USB_D-</td><td>USB 2.0 差分</td><td>IO19 / IO18（固定）</td><td>接 USB Serial/JTAG，无需转串口芯片</td></tr>
+<tr><td>IO9_BOOT</td><td>下载模式</td><td>GPIO9</td><td>上电为低进下载模式；R2 10K 上拉</td></tr>
+<tr><td>ESP_RESET</td><td>芯片复位</td><td>CHIP_EN(7)</td><td>R14 10K + C29 104</td></tr>
+<tr><td>ESP32_TX / ESP32_RX</td><td>UART0 调试串口</td><td>U0TXD(28) / U0RXD(27)</td><td>备用调试通道</td></tr>
+<tr><td>LCD-SCK / LCD-MOSI</td><td>SPI 时钟 / 数据</td><td class="muted">待核对</td><td>建议用硬件 SPI</td></tr>
+<tr><td>LCD-DC / LCD-CS / LCD-RST</td><td>屏控制</td><td class="muted">待核对</td><td>普通 GPIO 即可</td></tr>
+<tr><td>T-SDA / T-SCL</td><td>触摸 I²C</td><td class="muted">待核对</td><td>R60/R61 2.2K 上拉</td></tr>
+<tr><td>T-IRQ / T-RST</td><td>触摸中断 / 复位</td><td class="muted">待核对</td><td>IRQ 建议用可中断的脚</td></tr>
+<tr><td>IO0_I2C_SDA / IO1_I2C_SCL</td><td>引出的第二路 I²C</td><td>GPIO0 / GPIO1</td><td>经 FPC1 引出</td></tr>
+<tr><td>IO5 / IO20 / IO21</td><td>扩展信号</td><td>GPIO5 / GPIO20 / GPIO21</td><td>接 U7 排座</td></tr>
+</tbody>
+</table>
+</div>
 
 <h2>物料清单（BOM）</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>类别</th><th>器件 / 材料</th><th>数量</th><th>作用</th><th>备注（采购渠道、价格、替代品）</th></tr></thead>
+<thead><tr><th>类别</th><th>位号</th><th>器件 / 参数</th><th>数量</th><th>作用</th></tr></thead>
 <tbody>
-<tr><td>主控</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>传感器</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>执行器</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>结构件</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>电源</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>主控</td><td>U1</td><td>ESP32-C3FN4（QFN32，内置 4 MB Flash）</td><td>1</td><td>主控 + Wi-Fi/BLE</td></tr>
+<tr><td>电源</td><td>—</td><td>LDO（5V→3.3V，SOT-23-5）</td><td>1</td><td>稳压</td></tr>
+<tr><td>电源</td><td>C9 / C10</td><td>10 µF</td><td>2</td><td>LDO 输入 / 输出储能</td></tr>
+<tr><td>主控</td><td>C21 / C27 / C28 / C29 / C40</td><td>0.1 µF（104）</td><td>5</td><td>去耦、RC 复位</td></tr>
+<tr><td>主控</td><td>C22</td><td>10 µF（106）</td><td>1</td><td>总线储能</td></tr>
+<tr><td>主控</td><td>C23 / C39</td><td>1 µF（105）</td><td>2</td><td>去耦</td></tr>
+<tr><td>主控</td><td>C24</td><td>10 nF（103）</td><td>1</td><td>高频去耦</td></tr>
+<tr><td>时钟</td><td>X1</td><td>40 MHz 无源晶振</td><td>1</td><td>主时钟</td></tr>
+<tr><td>时钟</td><td>C25 / C26</td><td>12 pF</td><td>2</td><td>晶振负载电容</td></tr>
+<tr><td>复位</td><td>R14</td><td>10 K</td><td>1</td><td>CHIP_EN 上拉</td></tr>
+<tr><td>启动</td><td>R2</td><td>10 K</td><td>1</td><td>IO9 上拉</td></tr>
+<tr><td>按键</td><td>SW14</td><td>TS-1088-AR02016 轻触开关</td><td>1</td><td>BOOT / 复位</td></tr>
+<tr><td>触摸</td><td>R60 / R61</td><td>2.2 K</td><td>2</td><td>I²C 上拉</td></tr>
+<tr><td>背光</td><td>U6</td><td>S8050（NPN）</td><td>1</td><td>背光开关</td></tr>
+<tr><td>背光</td><td>R17 / R16</td><td>1 K / 2 Ω</td><td>2</td><td>基极限流 / LED 限流</td></tr>
+<tr><td>射频</td><td>L2</td><td>RFECA3216060A1T</td><td>1</td><td>天线匹配</td></tr>
+<tr><td>存储</td><td>U3</td><td>W25Q128JVSIQ 16 MB SPI Flash</td><td>1</td><td>外挂存储（<strong>待确认是否 DNP</strong>）</td></tr>
+<tr><td>接口</td><td>CN1</td><td>USB Type-C 座</td><td>1</td><td>供电 + 烧录</td></tr>
+<tr><td>接口</td><td>CN2 / U7</td><td>PH1.25-WT-04 / PH1250-WT-06</td><td>2</td><td>扩展座</td></tr>
+<tr><td>接口</td><td>FPC1</td><td>HC-FPC-05-09-4RLTAG（4P）</td><td>1</td><td>I²C 柔性引出</td></tr>
 </tbody>
 </table>
 </div>
-<p class="small muted">BOM 的意义不只是买料：它能暴露"这个方案是不是贵得离谱/复杂得没必要"。
-写完之后回头看一眼总价和总件数，往往会改方案。</p>
 
 <h2>制作的过程</h2>
-<p>按下面的阶段写，每个阶段都要有<strong>可验收的中间产物</strong>和照片。写"完成设计"没有意义，
-写"第 3 版外壳把屏幕开窗从 34 mm 改成 33.2 mm，因为原尺寸压到了排线"才有意义。</p>
-
 <ol class="steps">
-  <li><h4>方案确定与关键假设验证</h4>
-  <p>先用最便宜的方式验证最大的风险点：可能是电路能不能通、结构强度够不够、传感器读数稳不稳。
-  这个阶段允许"丑"，不允许"没结论"。</p>
-  <p class="muted">记录待填写：验证了什么、结论是什么、照片。</p></li>
+  <li><h4>选型与框图</h4>
+  <p>先定"要什么"（屏幕、触摸、无线、一根线开发），再用排除法选主控。ESP32-C3 赢在 USB Serial/JTAG 和体积。</p>
+  <p class="muted">记录待补：选型对比的原始笔记。</p></li>
 
-  <li><h4>结构设计与加工</h4>
-  <p>建模 → 检查装配/干涉 → 打印或切割 → 试装。关键尺寸的来源要写清楚：哪个是量出来的，哪个是试出来的。</p>
-  <p class="muted">记录待填写：模型截图、加工参数、试装照片。</p></li>
+  <li><h4>原理图 V1 → V2</h4>
+  <p>V1 画完先做了一遍自查，V2 修正了其中几处（详见下面的"自查发现"）。
+  这一步的教训是：<strong>不要等 PCB 画完才发现原理图的问题</strong>，布局时每个错误都会变成一条走线。</p>
+  <p class="muted">记录待补：V1 与 V2 的差异截图、改动原因。</p></li>
 
-  <li><h4>电路与焊接</h4>
-  <p>面包板验证 → 洞洞板/PCB → 上电测试。上电前一定先量电源对地是否短路。</p>
-  <p class="muted">记录待填写：接线图、焊点照片、上电测试读数。</p></li>
+  <li><h4>PCB 布局与布线</h4>
+  <p class="muted">待做。计划按"USB-C → LDO → 主控 → 屏幕排座"的顺序布局，
+  天线区域留净空，USB 差分等长，晶振靠芯片。</p></li>
 
-  <li><h4>软件与调试</h4>
-  <p>先跑通最小闭环（一个输入 + 一个输出），再加功能。<strong>每加一个功能就提交一次代码</strong>。</p>
-  <p class="muted">记录待填写：代码结构、编译结果、运行日志。</p></li>
+  <li><h4>打样与焊接</h4>
+  <p class="muted">待做。QFN32 需要热风或回流，EP 散热焊盘要上锡；焊接顺序按先小后大。</p></li>
 
-  <li><h4>整机联调</h4>
-  <p>把各部分装到一起，连续运行一段时间。故事件记录：跑了多久、中间出了什么问题。</p>
-  <p class="muted">记录待填写：连续运行时长、出现的问题与处理。</p></li>
+  <li><h4>固件与联调</h4>
+  <p class="muted">待做。先用 USB Serial/JTAG 跑通"打印一行字"，再点屏、再读触摸、最后调背光 PWM。</p></li>
 </ol>
 
+<h2>自查发现的问题</h2>
+<p>原理图画完之后我按清单逐项过了一遍，下面这几条是从图里直接能看出来的风险点：</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>问题</th><th>为什么是问题</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>FN4 内置 4 MB Flash，同时又画了 16 MB 的 W25Q128</td><td>两者共用 SPI 引脚，可能直接起不来</td><td>确认方案：改型号或把 U3 标 DNP</td></tr>
+<tr><td>2</td><td>触摸 I²C 上拉用 2.2 K（常见 4.7 K）</td><td>静态电流偏大，部分触摸芯片灌电流不足</td><td>实测不稳时换成 4.7 K</td></tr>
+<tr><td>3</td><td>背光限流电阻 R16 只有 2 Ω</td><td>压降小，但电流全部走它，要看封装功率</td><td>按屏背光电流核算功耗，选 0805 以上</td></tr>
+<tr><td>4</td><td>EP（33 脚）散热</td><td>QFN 底部焊盘虚焊会导致过热 / 不稳定</td><td>PCB 上 EP 铺铜 + 多打过孔 + 钢网开窗</td></tr>
+<tr><td>5</td><td>LCD 的 GPIO 分配未标注</td><td>PCB 阶段才发现和别的功能抢引脚</td><td>先定死引脚表，再画 PCB</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout info"><span class="t">最值钱的一条经验</span>
+<p><strong>引脚表现在是"设计"，不是"记录"。</strong>我一开始把它当成画完图再整理的东西，
+结果 LCD 用哪几个脚一直悬着 —— 等到布线时才发现要避让 USB 和天线区域。
+下次第一步就把"功能 → 引脚"整张表定死，画图只是把它翻译成连线。</p></div>
+
 <h2>遇到的问题和解决过程</h2>
-<p>这一节是整章最有价值的部分 —— <strong>别人能从你的失败里学到的东西，比从你的成功里学到的多得多</strong>。
-每个问题按四段写：现象 / 怎么排查的 / 真正的原因 / 怎么解决。</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>#</th><th>现象</th><th>排查过程</th><th>真正的原因</th><th>解决</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>2</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>3</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>1</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td></tr>
+<tr><td>2</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td></tr>
+<tr><td>3</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td></tr>
 </tbody>
 </table>
 </div>
-<div class="callout info"><span class="t">写这一节的诀窍</span>
-<p>当时觉得丢脸的失误，恰恰是最有用的内容。比如"改了引脚没更新接线表，导致一根线虚接调了两小时"，
-这句话能帮下一个人省两小时。</p></div>
+<p class="small muted">打样回来、开始焊接调试之后，把每次"板子不工作"的排查填进这张表。
+写清"量了哪两点、读数是多少"，比写"查了一下发现是虚焊"有用得多。</p>
 
-<h2>成果演示</h2>
-<div class="todo-block">
-<span class="t">待补充：能证明它真的工作的证据</span>
+<h2>成果</h2>
 <ul>
-  <li>整机照片（正面 / 内部 / 通电状态）</li>
-  <li>关键动作的照片或视频（GIF / MP4 放在 <code>files/</code> 目录）</li>
-  <li>运行数据（连续运行多久、误差多大、读数范围）</li>
-  <li>设计文件：模型、原理图、源码（放 <code>projects/</code> 目录）</li>
+  <li>原理图 V2（2 页，A4 图框）：<a href="files/schematic-v2.pdf">files/schematic-v2.pdf</a></li>
+  <li>主控数据手册（ESP32-C3 系列，中文）：<a href="files/esp32-c3-datasheet-cn.pdf">files/esp32-c3-datasheet-cn.pdf</a></li>
+  <li>本页的系统框图与 BOM（依据原理图整理）</li>
+</ul>
+<div class="todo-block">
+<span class="t">待补的成果证据</span>
+<ul>
+  <li>原理图导出成 PNG/JPG 直接展示（现在只能下载 PDF 看）</li>
+  <li>PCB 布局 / 布线截图（2D + 3D 预览）</li>
+  <li>打样回来的实板照片（正反面）</li>
+  <li>上电测试记录：3.3 V 是否正常、电流多少、串口能否识别</li>
+  <li>屏幕点亮 + 触摸可用的照片或短视频</li>
 </ul>
 </div>
 
-<h2>已知不足与下一步</h2>
+<h2>已知不足</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>不足</th><th>影响</th><th>下一步怎么改</th></tr></thead>
+<thead><tr><th>不足</th><th>影响</th><th>下一步</th></tr></thead>
 <tbody>
-<tr><td>　</td><td>　</td><td>　</td></tr>
-<tr><td>　</td><td>　</td><td>　</td></tr>
+<tr><td>还没画 PCB</td><td>原理图无法验证，所有结论都停留在纸面</td><td>优先完成布局布线并打样</td></tr>
+<tr><td>单核、无 PSRAM</td><td>大图刷新慢，做不了复杂 UI</td><td>下一版换 ESP32-S3 + PSRAM</td></tr>
+<tr><td>外部 Flash 方案未定</td><td>可能直接导致板子起不来</td><td>打样前确认 DNP 或改型号</td></tr>
+<tr><td>没有外壳与安装孔位</td><td>只能裸板使用</td><td>建模打印外壳（第 3 章）</td></tr>
 </tbody>
 </table>
 </div>
-<p class="small muted">一个项目如果写不出"不足"，通常不是因为它完美，而是因为还没被别人用过。</p>
 
 <h2>反思</h2>
-<p class="muted">待填写。建议回答三个问题：</p>
+<p>这一章目前只写到"图"，还没写到"物"。但画原理图这件事本身已经改了我三个认知：</p>
 <ol>
-  <li>如果重做一次，我会在哪一步做出完全不同的决定？为什么？</li>
-  <li>哪一部分花的时间远超预期？是我低估了什么？</li>
-  <li>这个项目里，有什么经验可以迁移到下一个作品？</li>
+  <li><strong>器件选型是需求翻译，不是查参数。</strong>选 ESP32-C3 的真正理由是"USB Serial/JTAG 让我少一颗芯片、
+  少一个驱动、少一处故障"，而不是因为它参数好看。</li>
+  <li><strong>原理图阶段犯的错，PCB 阶段要十倍偿还。</strong>FN4 外挂 Flash 这种冲突，图上只是多画一个元件，
+  打样回来就是一整块板子作废。</li>
+  <li><strong>先写清单，再画图。</strong>去耦放几颗、晶振电容多大、上拉取多少 ——
+  这些都有标准答案，照着清单过一遍，比事后求人看图靠谱。</li>
 </ol>
-
-<h2>提交前自检</h2>
-<ul>
-  <li>[ ] 问题陈述能用一句话说清"谁、什么场景、什么障碍"</li>
-  <li>[ ] 每个需求都有对应的可测量指标和失效保护</li>
-  <li>[ ] 系统框图能解释清楚每个模块的作用和接口</li>
-  <li>[ ] BOM 与实际采购一致（含替代品）</li>
-  <li>[ ] 制作过程有照片，不是只有结论</li>
-  <li>[ ] 至少记录了三个真实问题，每个都有"真正的原因"</li>
-  <li>[ ] 成果有可验证的证据（照片 / 视频 / 数据）</li>
-  <li>[ ] 设计文件已放进仓库，路径写在页面上</li>
-</ul>
+<p class="muted">待补充：打样回来之后，补上"实际踩到的坑"与"如果重画会改什么"。</p>
 
   </article>
   <nav class="pager" aria-label="翻页"><a class="prev" href="8.html"><span class="d">← 上一条</span><span class="l">8：电机项目</span></a><a class="next" href="10.html"><span class="d">下一条 →</span><span class="l">10：PCB 设计</span></a></nav>
