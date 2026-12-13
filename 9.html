@@ -33,9 +33,10 @@
       <ul class="meta"><li><b>日期</b>2026-11 ～ 2026-12</li><li><b>关键词</b>ESP32-C3 / 原理图 / 触摸屏主控板</li><li><b>状态</b><span class="badge wip">进行中</span></li></ul>
     </header>
     <div data-toc></div>
-<div class="callout tip"><span class="t">本节状态：原理图已完成（V2），PCB 与实物待补</span>
+<div class="callout tip"><span class="t">本节状态：原理图 V2 已完成 + 固件已在演示板上跑通，PCB 与实板待补</span>
 <p>这一章记录我设计中期的硬件作品：一块<strong>自己画的 ESP32-C3 触摸屏主控板</strong>。
-原理图已经画到 V2 并完成自查，PCB 布线、打样、焊接与联调还没做 —— 那部分是下面明确标出来的待补项。</p>
+原理图已画到 V2 并完成自查；同一套引脚定义下的固件（点屏 + 触摸手势、WiFi 扫描）已经在演示板上验证通过。
+<strong>PCB 布线、打样、焊接还没做</strong> —— 那部分是下面明确标出来的待补项。</p>
 </div>
 
 <h2>项目介绍</h2>
@@ -246,7 +247,8 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
 这一点必须在打样前确认，否则板子回来会起不来。</p></div>
 
 <h2>引脚 / 网络分配</h2>
-<p>下表是从原理图里整理出来的网络名。具体对应到哪个 GPIO，以 PCB 网表为准（待核对后填入）。</p>
+<p>原理图给出的是<strong>网络名</strong>，真正落到哪个 GPIO，是从固件里反查出来的（<code>User_Setup.h</code> 与 <code>main.cpp</code>）。
+两边对上了，才说明图和代码是同一套设计。</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>网络名</th><th>功能</th><th>ESP32-C3 引脚</th><th>备注</th></tr></thead>
@@ -255,15 +257,46 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
 <tr><td>IO9_BOOT</td><td>下载模式</td><td>GPIO9</td><td>上电为低进下载模式；R2 10K 上拉</td></tr>
 <tr><td>ESP_RESET</td><td>芯片复位</td><td>CHIP_EN(7)</td><td>R14 10K + C29 104</td></tr>
 <tr><td>ESP32_TX / ESP32_RX</td><td>UART0 调试串口</td><td>U0TXD(28) / U0RXD(27)</td><td>备用调试通道</td></tr>
-<tr><td>LCD-SCK / LCD-MOSI</td><td>SPI 时钟 / 数据</td><td class="muted">待核对</td><td>建议用硬件 SPI</td></tr>
-<tr><td>LCD-DC / LCD-CS / LCD-RST</td><td>屏控制</td><td class="muted">待核对</td><td>普通 GPIO 即可</td></tr>
-<tr><td>T-SDA / T-SCL</td><td>触摸 I²C</td><td class="muted">待核对</td><td>R60/R61 2.2K 上拉</td></tr>
-<tr><td>T-IRQ / T-RST</td><td>触摸中断 / 复位</td><td class="muted">待核对</td><td>IRQ 建议用可中断的脚</td></tr>
-<tr><td>IO0_I2C_SDA / IO1_I2C_SCL</td><td>引出的第二路 I²C</td><td>GPIO0 / GPIO1</td><td>经 FPC1 引出</td></tr>
+<tr><td>LCD-SCK</td><td>SPI 时钟</td><td><strong>GPIO2</strong></td><td>硬件 SPI，40 MHz</td></tr>
+<tr><td>LCD-MOSI</td><td>SPI 数据</td><td><strong>GPIO3</strong></td><td></td></tr>
+<tr><td>LCD-DC</td><td>命令 / 数据选择</td><td><strong>GPIO8</strong></td><td></td></tr>
+<tr><td>LCD-RST</td><td>屏复位</td><td><strong>GPIO12</strong></td><td></td></tr>
+<tr><td>LCD-CS</td><td>片选</td><td><strong>固件里未使用</strong></td><td>单设备挂 SPI，代码里 <code>TFT_CS = -1</code>，板上应常接地</td></tr>
+<tr><td>BL+（背光）</td><td>背光使能 / 调光</td><td><strong>GPIO7</strong></td><td>高电平点亮，可 PWM 调光</td></tr>
+<tr><td>T-SDA / T-SCL</td><td>触摸 I²C</td><td><strong>GPIO4 / GPIO5</strong></td><td>R60/R61 2.2K 上拉；从机地址 0x15</td></tr>
+<tr><td>T-RST / T-IRQ</td><td>触摸复位 / 中断</td><td><strong>GPIO13 / GPIO10</strong></td><td>IRQ 上升沿有效</td></tr>
+<tr><td>IO0_I2C_SDA / IO1_I2C_SCL</td><td>引出的第二路 I²C</td><td>GPIO0 / GPIO1</td><td>经 FPC1 引出，与触摸 I²C 独立</td></tr>
 <tr><td>IO5 / IO20 / IO21</td><td>扩展信号</td><td>GPIO5 / GPIO20 / GPIO21</td><td>接 U7 排座</td></tr>
 </tbody>
 </table>
 </div>
+<div class="callout info"><span class="t">对上了，但有一处要留意</span>
+<p>固件里触摸用的是 <strong>GPIO4 / GPIO5</strong>，而原理图里 <code>IO5</code> 同时出现在 U7 扩展座上。
+如果 U7 的第 3 脚真的引出的是 IO5（=触摸 SCL），那外接任何模块都可能把 I²C 拉死。
+<strong>打样前确认 U7 到底引了哪几路</strong>，或者在页面上注明"IO5 已被触摸占用，扩展座不要用"。</p></div>
+
+<h2>板子上跑的固件</h2>
+<p>硬件之外，我在同一套引脚定义下写了两段固件，用来验证这块板子的两条主链路：</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>工程</th><th>验证的链路</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td><code>esp32c3-display-128</code></td><td>SPI 点屏 + I²C 读触摸手势 → 左右滑动切换四张图</td><td>屏幕能刷整屏、手势能识别</td></tr>
+<tr><td><code>esp32c3-wifi-test</code></td><td>Wi-Fi 扫描、连接、拿 IP</td><td>能扫描到周边网络并成功连接</td></tr>
+</tbody>
+</table>
+</div>
+<p>工具链是 <strong>PlatformIO + Arduino</strong>（<code>espressif32@5.3.0</code>，板型 <code>esp32-c3-devkitm-1</code>），
+打开 <code>ARDUINO_USB_MODE</code> / <code>ARDUINO_USB_CDC_ON_BOOT</code>，所以烧录和串口都走同一根 Type-C。</p>
+<ul>
+  <li>源码：<a href="projects/esp32c3-display-128/src/main.cpp">projects/esp32c3-display-128/</a> ·
+  <a href="projects/esp32c3-wifi-test/src/main.cpp">projects/esp32c3-wifi-test/</a></li>
+  <li>引脚配置：<a href="projects/esp32c3-display-128/lib/TFT_eSPI/User_Setup.h">User_Setup.h</a></li>
+  <li>细节、踩坑与改进点见 <a href="7.html">第 7 章 嵌入式计算</a></li>
+</ul>
+<div class="callout warn"><span class="t">一个必须改掉的安全问题</span>
+<p>WiFi 测试工程把 SSID 和<strong>密码硬编码在源码里</strong>了。日志页面里我已经把密码删掉，但源码本身也要改成
+<code>secrets.h</code>（并加进 <code>.gitignore</code>）或存进 NVS，否则推到公开仓库就等于公开密码。</p></div>
 
 <h2>物料清单（BOM）</h2>
 <div class="table-wrap">
@@ -313,7 +346,9 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
   <p class="muted">待做。QFN32 需要热风或回流，EP 散热焊盘要上锡；焊接顺序按先小后大。</p></li>
 
   <li><h4>固件与联调</h4>
-  <p class="muted">待做。先用 USB Serial/JTAG 跑通"打印一行字"，再点屏、再读触摸、最后调背光 PWM。</p></li>
+  <p><strong>已在演示板上跑通</strong>：用 PlatformIO 烧了两个 demo（点屏 + 触摸手势、WiFi 扫描连接），
+  验证了 SPI 屏、I²C 触摸、USB Serial/JTAG 三条链路可用。等 PCB 回来把这套固件移植到自制板上即可。</p>
+  <p class="muted">待补：实板上的编译日志与运行截图。</p></li>
 </ol>
 
 <h2>自查发现的问题</h2>
@@ -353,7 +388,10 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
 <ul>
   <li>原理图 V2（2 页，A4 图框）：<a href="files/schematic-v2.pdf">files/schematic-v2.pdf</a></li>
   <li>主控数据手册（ESP32-C3 系列，中文）：<a href="files/esp32-c3-datasheet-cn.pdf">files/esp32-c3-datasheet-cn.pdf</a></li>
-  <li>本页的系统框图与 BOM（依据原理图整理）</li>
+  <li>固件源码（PlatformIO 工程）：
+  <a href="projects/esp32c3-display-128/src/main.cpp">显示 + 触摸 demo</a> ·
+  <a href="projects/esp32c3-wifi-test/src/main.cpp">WiFi 测试</a></li>
+  <li>本页的系统框图、引脚表与 BOM（依据原理图 + 固件交叉核对）</li>
 </ul>
 <div class="todo-block">
 <span class="t">待补的成果证据</span>
