@@ -34,8 +34,25 @@
     </header>
     <div data-toc></div>
 
-<div class="callout warn"><span class="t">本节状态：待补充</span>
-<p>下面的参数表和排错表是通用的准备内容；<strong>实际打印过程、切片截图与成品照片尚未填写</strong>。</p></div>
+<div class="callout warn"><span class="t">本节状态：打印件已成实物，参数待补</span>
+<p>中期项目的<strong>圆形外壳已经用 FDM 打印出来并装上了</strong>（见下面「已经打出来的东西」）；
+但切片参数、打印耗时、失败件这些过程数据还没记录，参数表部分是通用的参考值。</p></div>
+
+<h2>已经打出来的东西</h2>
+<figure>
+  <img src="assets/img/finished-mario.jpg" alt="3D 打印的圆形外壳，装上圆屏后显示像素画" loading="lazy">
+  <figcaption>装好后的成品：外圈是 3D 打印件，能看到明显的同心层纹；内圈为黑色，正面嵌圆形屏幕。</figcaption>
+</figure>
+<p>从这张照片能看出来的：</p>
+<ul>
+  <li><strong>工艺是 FDM</strong>——表面有明显的层纹（同心走向，说明是环状路径逐层堆叠），不是光固化那种光滑面；</li>
+  <li><strong>结构是「外环 + 内圈 + 屏幕」三层</strong>：外环负责手感和外观，黑内圈压住屏幕边缘遮光、防漏光；</li>
+  <li><strong>公差控制得不错</strong>：屏幕正好嵌进去没有明显缝隙，说明开窗尺寸是按实测的屏径 + 余量定的；</li>
+  <li><strong>颜色/材料</strong>看上去是灰色 PLA 或 PETG，具体材料和打印参数待补。</li>
+</ul>
+<div class="callout info"><span class="t">为什么层纹在这里是"加分"而不是缺陷</span>
+<p>同心层纹是这类圆形件不可避免的（每层走的是圆环路径）。要消除它只能靠后处理（打磨、喷砂、蒸汽抛光）
+或换光固化。作为手作品，<strong>把层纹当成纹理、并且保证配合精度</strong>，比追求表面光洁更实际。</p></div>
 
 <h2>本节要交付什么</h2>
 <ul>

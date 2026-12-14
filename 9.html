@@ -33,20 +33,21 @@
       <ul class="meta"><li><b>日期</b>2026-11 ～ 2026-12</li><li><b>关键词</b>ESP32-C3 / 原理图 / 触摸屏主控板</li><li><b>状态</b><span class="badge wip">进行中</span></li></ul>
     </header>
     <div data-toc></div>
-<div class="callout tip"><span class="t">本节状态：原理图 V2 已完成 + 固件已在演示板上跑通，PCB 与实板待补</span>
-<p>这一章记录我设计中期的硬件作品：一块<strong>自己画的 ESP32-C3 触摸屏主控板</strong>。
-原理图已画到 V2 并完成自查；同一套引脚定义下的固件（点屏 + 触摸手势、WiFi 扫描）已经在演示板上验证通过。
-<strong>PCB 布线、打样、焊接还没做</strong> —— 那部分是下面明确标出来的待补项。</p>
+<div class="callout tip"><span class="t">本节状态：原理图 V2 完成 + 固件跑通 + 实物已装好外壳</span>
+<p>这一章记录我设计中期的硬件作品：一个<strong>ESP32-C3 圆形触摸屏装置</strong>。
+原理图已画到 V2 并完成自查；同一套引脚定义下的固件（点屏 + 触摸手势、WiFi 扫描）已经跑通；
+实物板 + 3D 打印外壳也装好了，屏幕能显示像素画并支持滑动切图（照片在下面「实物」一节）。</p>
 </div>
 
 <h2>项目介绍</h2>
 <dl class="kv">
-  <dt>项目名称</dt><dd>ESP32-C3 触摸屏主控板（原理图 V2）</dd>
-  <dt>一句话</dt><dd>一块能用<strong>一根 USB-C 线</strong>供电、烧录、看串口的 ESP32-C3 主控板，
-  板载 SPI TFT 屏接口、电容触摸 I2C、PWM 背光与扩展接口，把"芯片 + 屏 + 电源 + 接口"整合到一张板子上。</dd>
-  <dt>日期</dt><dd>2026-11 ～ 2026-12（原理图完成）</dd>
+  <dt>项目名称</dt><dd>ESP32-C3 圆形触摸屏装置（原理图 V2 + 3D 打印外壳）</dd>
+  <dt>形态</dt><dd>直径约 40 mm 的圆形 PCB，装进 3D 打印的圆环外壳；屏幕显示像素画，手指滑动切换</dd>
+  <dt>一句话</dt><dd>把 <strong>ESP32-C3 + 圆形彩屏 + 触摸 + 外壳</strong> 做成一个能拿在手上的小东西：
+  一根线烧录、点屏切图、Wi-Fi 也能连。</dd>
+  <dt>日期</dt><dd>2026-11 ～ 2026-12</dd>
   <dt>团队</dt><dd>个人独立完成（若为小组作业，此处补充成员与分工）</dd>
-  <dt>技术跨度</dt><dd>电路设计（原理图）+ 选型 + 嵌入式（待做）+ PCB（待做）</dd>
+  <dt>技术跨度</dt><dd>电路设计（原理图 V2）+ 嵌入式固件 + 3D 打印外壳</dd>
 </dl>
 
 <h2>为什么是 ESP32-C3</h2>
@@ -275,6 +276,55 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
 如果 U7 的第 3 脚真的引出的是 IO5（=触摸 SCL），那外接任何模块都可能把 I²C 拉死。
 <strong>打样前确认 U7 到底引了哪几路</strong>，或者在页面上注明"IO5 已被触摸占用，扩展座不要用"。</p></div>
 
+<h2>实物</h2>
+<p>原理图画完、固件跑通之后，做出来的是这么个东西：一块直径约 40 mm 的圆板，装进 3D 打印的圆环外壳里。</p>
+<div class="gallery">
+  <figure>
+    <img src="assets/img/board-back-01.jpg" alt="圆形 PCB 背面：ESP32-C3、屏幕 FPC 座、按键与阻容" loading="lazy">
+    <figcaption>板子背面：右侧是主控，顶部是屏幕的 FPC 座，左侧一颗轻触按键</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/board-back-02.jpg" alt="同一块圆板另一角度，底部 4 芯排线引出" loading="lazy">
+    <figcaption>换一个角度：底部 4 芯排线（白/红/绿/蓝）从 JST 座引出</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/case-empty.jpg" alt="空的圆形外壳，正面开窗" loading="lazy">
+    <figcaption>空壳：圆形开窗 + 黑色内圈，屏幕就是从正面压进去</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/finished-mario.jpg" alt="装好的成品，圆屏显示像素风马里奥" loading="lazy">
+    <figcaption>装好的成品：3D 打印外环 + 圆屏显示像素画，滑动切换</figcaption>
+  </figure>
+</div>
+
+<p>从照片里能直接读出来的硬件构成：</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>位置</th><th>看到什么</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>右侧</td><td>方形 QFN 主控（30+ 脚，边长约 5 mm）</td><td>ESP32-C3（和原理图一致）</td></tr>
+<tr><td>顶部</td><td>金色柔性排线插进白色 FPC 座（约 8～10 脚）</td><td>接圆形 TFT 屏</td></tr>
+<tr><td>左侧</td><td>一颗两脚轻触按键</td><td>复位 / BOOT / 功能键</td></tr>
+<tr><td>中部</td><td>银色矩形元件 + 一条金色柔性排线穿过</td><td>猜测是触摸排线或晶振位置（待确认）</td></tr>
+<tr><td>四周</td><td>多颗 0402 阻容，丝印 <code>103</code> / <code>202</code> / <code>105</code></td><td>去耦、上拉、RC</td></tr>
+<tr><td>底部</td><td>4 芯 JST 座，引出白 / 红 / 绿 / 蓝四根线</td><td>供电 + 通信（具体定义待确认）</td></tr>
+<tr><td>右下</td><td>一颗小外形 IC + 一个蓝色元件</td><td>触摸控制 / 电源相关（待确认）</td></tr>
+<tr><td>板边</td><td>丝印 <code>XT 200914</code></td><td>批次或版本标记</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout warn"><span class="t">还没核对上的三件事</span>
+<p>照片是实物证据，但有三处我没法从图上确定，先标出来，别在评阅时被问住：</p>
+<ul>
+  <li><strong>4 芯排线的定义</strong>：白/红/绿/蓝分别是什么（VCC / GND / TX / RX？还是 SDA / SCL？）；</li>
+  <li><strong>圆形屏的型号与驱动</strong>：固件里 <code>TFT_WIDTH/TFT_HEIGHT</code> 都是 240，
+  而 <code>pushImage</code> 写的是 240×285 —— 圆屏常见是 240×240（GC9A01），到底哪一块要按实际屏确认；</li>
+  <li><strong>实物与原理图 V2 的逐项对应</strong>：原理图上有 USB-C（26P）、PH1.25 4P/6P、4P FPC，
+  实物上直接看到的是「FPC 屏座 + 4 芯 JST」—— 是不是同一版板子，需要指着图逐个标一遍。</li>
+</ul>
+</div>
+
 <h2>板子上跑的固件</h2>
 <p>硬件之外，我在同一套引脚定义下写了两段固件，用来验证这块板子的两条主链路：</p>
 <div class="table-wrap">
@@ -392,15 +442,15 @@ Wi-Fi + BLE 5 · <strong>USB Serial/JTAG 一根线烧录</strong> · QFN32 仅 5
   <a href="projects/esp32c3-display-128/src/main.cpp">显示 + 触摸 demo</a> ·
   <a href="projects/esp32c3-wifi-test/src/main.cpp">WiFi 测试</a></li>
   <li>本页的系统框图、引脚表与 BOM（依据原理图 + 固件交叉核对）</li>
+  <li><strong>实物照片</strong>：板子背面 2 张、空壳 1 张、成品 1 张（见上面「实物」一节）</li>
 </ul>
 <div class="todo-block">
-<span class="t">待补的成果证据</span>
+<span class="t">还能补的证据</span>
 <ul>
   <li>原理图导出成 PNG/JPG 直接展示（现在只能下载 PDF 看）</li>
-  <li>PCB 布局 / 布线截图（2D + 3D 预览）</li>
-  <li>打样回来的实板照片（正反面）</li>
+  <li>PCB 布局 / 布线截图、Gerber 预览</li>
   <li>上电测试记录：3.3 V 是否正常、电流多少、串口能否识别</li>
-  <li>屏幕点亮 + 触摸可用的照片或短视频</li>
+  <li>滑动切图的 5 秒短视频（比照片更能说明触摸是工作的）</li>
 </ul>
 </div>
 
