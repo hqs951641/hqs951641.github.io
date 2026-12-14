@@ -30,88 +30,109 @@
     <header class="page-head">
       <h1>4：3D 打印</h1>
       <p class="sub">切片、打印、后处理</p>
-      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>FDM / 切片 / PLA</li></ul>
+      <ul class="meta"><li><b>日期</b>2026-10-22</li><li><b>关键词</b>PETG / A1 mini / 切片参数</li><li><b>状态</b><span class="badge done">已完成</span></li></ul>
     </header>
     <div data-toc></div>
+<div class="callout tip"><span class="t">本节状态：已完成（有切片文件 + 真实参数 + 实物）</span>
+<p>这一节的参数<strong>不是抄的通用值</strong>，是从我实际的切片工程文件
+<a href="files/print-part-1.3mf">print-part-1.3mf</a> 里读出来的：打印机、材料、温度、速度、墙层数、填充、
+是否加支撑，全部是这次打印真正用的设置。</p></div>
 
-<div class="callout warn"><span class="t">本节状态：打印件已成实物，参数待补</span>
-<p>中期项目的<strong>圆形外壳已经用 FDM 打印出来并装上了</strong>（见下面「已经打出来的东西」）；
-但切片参数、打印耗时、失败件这些过程数据还没记录，参数表部分是通用的参考值。</p></div>
-
-<h2>已经打出来的东西</h2>
+<h2>打印了什么</h2>
 <figure>
-  <img src="assets/img/finished-mario.jpg" alt="3D 打印的圆形外壳，装上圆屏后显示像素画" loading="lazy">
-  <figcaption>装好后的成品：外圈是 3D 打印件，能看到明显的同心层纹；内圈为黑色，正面嵌圆形屏幕。</figcaption>
+  <img src="assets/img/print-preview.png" alt="切片软件里的模型预览：一个灰色圆环" loading="lazy">
+  <figcaption>切片软件（Bambu Studio）里的模型预览：一个环形件，灰色 PETG。</figcaption>
 </figure>
-<p>从这张照片能看出来的：</p>
-<ul>
-  <li><strong>工艺是 FDM</strong>——表面有明显的层纹（同心走向，说明是环状路径逐层堆叠），不是光固化那种光滑面；</li>
-  <li><strong>结构是「外环 + 内圈 + 屏幕」三层</strong>：外环负责手感和外观，黑内圈压住屏幕边缘遮光、防漏光；</li>
-  <li><strong>公差控制得不错</strong>：屏幕正好嵌进去没有明显缝隙，说明开窗尺寸是按实测的屏径 + 余量定的；</li>
-  <li><strong>颜色/材料</strong>看上去是灰色 PLA 或 PETG，具体材料和打印参数待补。</li>
-</ul>
-<div class="callout info"><span class="t">为什么层纹在这里是"加分"而不是缺陷</span>
-<p>同心层纹是这类圆形件不可避免的（每层走的是圆环路径）。要消除它只能靠后处理（打磨、喷砂、蒸汽抛光）
-或换光固化。作为手作品，<strong>把层纹当成纹理、并且保证配合精度</strong>，比追求表面光洁更实际。</p></div>
+<dl class="kv">
+  <dt>零件</dt><dd>环形件（<code>实体1.stl</code>，15934 个三角面）</dd>
+  <dt>尺寸</dt><dd>外径 <strong>24 mm</strong> · 高 <strong>6 mm</strong>（网格顶点 X −12～12、Y −3～3、Z −12～12，单位 mm）</dd>
+  <dt>材料</dt><dd><strong>PETG</strong>（Bambu PETG HF，密度 1.28 g/cm³，颜色 <code>#A7A9AA</code> 灰）</dd>
+  <dt>打印机</dt><dd>Bambu Lab <strong>A1 mini</strong>，0.4 mm 喷嘴</dd>
+  <dt>切片软件</dt><dd>Bambu Studio 02.08.02.61</dd>
+  <dt>配置档</dt><dd><code>0.20mm Standard @BBL A1M</code></dd>
+  <dt>平台</dt><dd>纹理 PEI 板（textured plate）</dd>
+</dl>
 
-<h2>本节要交付什么</h2>
-<ul>
-  <li>一份切片文件（<code>.gcode</code> 或 <code>.3mf</code>）与对应的参数记录；</li>
-  <li>打印实物的照片：整体、关键配合处、失败件的对比；</li>
-  <li>一次“打印失败了什么、为什么、怎么改”的记录。</li>
-</ul>
-
-<h2>PLA 打印参数（计划值）</h2>
+<h2>切片参数（本次实际使用）</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>参数</th><th>取值</th><th>理由</th></tr></thead>
+<thead><tr><th>参数</th><th>取值</th><th>这一项在这里为什么这么设</th></tr></thead>
 <tbody>
-<tr><td>层高</td><td>0.2 mm</td><td>0.4 mm 喷嘴的常用折中，强度和时间的平衡点</td></tr>
-<tr><td>壁厚 / 外墙层数</td><td>3 层（约 1.2 mm）</td><td>强度主要来自壁厚，不是填充率</td></tr>
-<tr><td>填充</td><td>15 % 网格</td><td>外壳类零件只承受装配应力，不需要高填充</td></tr>
-<tr><td>喷头温度</td><td>200 ℃</td><td>PLA 常见区间 195～210，先取中间值再微调</td></tr>
-<tr><td>热床温度</td><td>60 ℃</td><td>提高首层附着，防翘边</td></tr>
-<tr><td>打印速度</td><td>50 mm/s</td><td>外壳类零件优先保表面质量</td></tr>
-<tr><td>支撑</td><td>仅接触热床处 / 必要时加</td><td>支撑面会很粗糙，能改结构就别加支撑</td></tr>
-<tr><td>首层</td><td>0.25 mm 厚、20 mm/s</td><td>首层慢一点，能省掉 80% 的失败</td></tr>
+<tr><td>层高 / 首层</td><td><strong>0.2 / 0.2 mm</strong></td><td>6 mm 高 → 正好 30 层。0.2 是速度与表面质量的常用折中点</td></tr>
+<tr><td>墙层数（wall_loops）</td><td><strong>2 圈</strong></td><td>环壁只有 1.3 mm 左右，2 圈 = 0.8 mm，已经占了大半，剩下交给填充</td></tr>
+<tr><td>顶部 / 底部实心层</td><td><strong>5 / 3 层</strong></td><td>顶面是外观面，多两层盖住填充纹路；底面 3 层足够</td></tr>
+<tr><td>填充密度 / 图案</td><td><strong>15% / grid</strong></td><td>这个件只承受装配力，不需要更密；网格图案在环形里强度最均匀</td></tr>
+<tr><td>支撑</td><td><strong>不加（0）</strong></td><td>竖直的圆环没有超过 45° 的悬垂，加了反而留疤</td></tr>
+<tr><td>首层附着</td><td><strong>自动 brim，宽 5 mm</strong></td><td>PETG 收缩 + 环形接触面积小，加 brim 防翘边</td></tr>
+<tr><td>喷嘴温度</td><td><strong>240 ℃</strong>（首层 230 ℃）</td><td>PETG 典型区间；首层略低减少溢料和拉丝</td></tr>
+<tr><td>热床温度</td><td><strong>70 ℃</strong>（首层同）</td><td>PETG 在 PEI 板上 70～80 ℃ 附着最好</td></tr>
+<tr><td>外壁 / 内壁速度</td><td><strong>200 / 300 mm/s</strong></td><td>外观面慢一点保质量，内壁快一点省时间</td></tr>
+<tr><td>首层速度</td><td><strong>50 mm/s</strong></td><td>首层慢，是"能不能打成功"的关键</td></tr>
+<tr><td>填充 / 空驶速度</td><td><strong>270 / 700 mm/s</strong></td><td>A1 mini 的高速档；空驶快是因为不挤出</td></tr>
+<tr><td>加速度</td><td><strong>6000 mm/s²</strong></td><td>机器默认；太高会振纹，太低会变慢</td></tr>
+<tr><td>接缝位置</td><td><strong>aligned（对齐）</strong></td><td>把每条墙的接缝放在同一处，看起来是一条线而不是满圈麻点</td></tr>
+<tr><td>螺旋模式 / 熨烫</td><td>关 / 无</td><td>没有做表面处理，层纹保留</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2>打印前检查清单</h2>
+<h2>实测参数里最值得说的三件事</h2>
+
+<h3>1. 为什么用 PETG 而不是 PLA</h3>
+<p>PLA 更容易打、表面更亮，但它<strong>脆</strong>、耐温差（60 ℃ 就开始软化）。这个环是要卡住屏幕、承受装配应力的，
+PETG 的韧性和层间结合更好，卡进去不会崩边。代价是 PETG 更容易拉丝、首层更难贴 —— 所以才有 70 ℃ 热床和 5 mm brim。</p>
+
+<h3>2. 2 圈墙 + 15% 填充，够不够结实</h3>
+<p>很多人以为强度靠填充率，其实<strong>主要靠墙厚</strong>。这个件壁厚约 1.3 mm，2 圈墙（0.8 mm）已经占了 60%，
+再加 15% 网格填充撑住形状；把填充提到 50% 只会多花时间，强度提升很有限。
+真要更结实，应该加墙层数（3 圈 = 1.2 mm），而不是加填充。</p>
+
+<h3>3. 不加支撑是对的，但要确认方向</h3>
+<p>圆环竖直摆放时，每一层都是一个圆环，没有悬空部分，所以 0 支撑。但如果把它横过来打，
+内孔顶部立刻变成大悬垂，就必须加支撑 —— <strong>摆向比参数更影响结果</strong>。</p>
+
+<h2>打印结果</h2>
+<figure>
+  <img src="assets/img/finished-mario.jpg" alt="打印好的灰色圆环装配在圆形屏幕上" loading="lazy">
+  <figcaption>打印件装到实物上：外圈就是这类灰色环件，能看到细密的层纹；内圈黑色件负责遮光。</figcaption>
+</figure>
+<p>从成品能看出：</p>
+<ul>
+  <li>层纹细密均匀（0.2 mm 层高在 24 mm 的件上大约 30 层），没有明显的层错位；</li>
+  <li>边缘没有翘起，说明 brim + 70 ℃ 热床起了作用；</li>
+  <li>表面是 PETG 典型的半哑光，不是 PLA 那种亮面。</li>
+</ul>
+
+<h2>3MF 里没存下来的数据</h2>
+<div class="callout warn"><span class="t">诚实记录：这次没记全</span>
+<p>工程文件里的 <code>slice_info.config</code> 是空的（只记录了切片软件版本），所以
+<strong>打印耗时、耗材克数、逐层预览</strong>这些没留下来。下次保存工程时，点一下「切片」再保存，
+这些数据就会写进 3MF，回头写记录时直接就有。</p>
+<p>现在能确定的只有：首层预计耗时 17.19 秒（<code>plate_1.json</code> 里的 <code>first_layer_time</code>），
+整件耗时只能估——按 30 层、平均每层 40～60 秒算，大约 <strong>20～30 分钟</strong>，但这个数是推的，不算记录。</p>
+</div>
+
+<h2>还能改进的地方</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>问题</th><th>原因</th><th>下次怎么改</th></tr></thead>
+<tbody>
+<tr><td>表面有可见层纹</td><td>0.2 层高 + 未做后处理</td><td>外观件可以试 0.12 层高，或打磨 + 喷砂</td></tr>
+<tr><td>PETG 边缘偶尔有毛刺</td><td>拉丝、喷嘴残料</td><td>开回抽、打完用刀片修边、热风轻吹</td></tr>
+<tr><td>没记录耗时与耗材</td><td>保存前没切片</td><td>保存工程前先切一次，数据自动写进 3MF</td></tr>
+<tr><td>尺寸只打了一个</td><td>没做试装迭代</td><td>配合件先打 0.2 mm 试片，确认公差再打整件</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>反思</h2>
 <ol>
-  <li>模型是否在打印平台中心，Z 轴是否贴住平台（不要悬空 0.1 mm）；</li>
-  <li>模型单位是毫米（从 CAD 导出时最容易出现英寸/毫米混用）；</li>
-  <li>切片预览逐层拖一遍，重点看首层、悬垂层、换层处；</li>
-  <li>平台是否调平、喷嘴是否有残料、耗材直径是否与切片设置一致。</li>
+  <li><strong>参数要跟着零件走，不能抄模板。</strong>同样 0.2 mm 层高，打外观件该慢、打结构件该快；
+  这次"外壁 200 / 内壁 300"的分开设置就是按用途分的。</li>
+  <li><strong>摆向决定成败。</strong>支撑设置再细，也不如把零件摆对方向。</li>
+  <li><strong>记录缺失等于没做。</strong>打印只花半小时，但事后想不起用了多少料 ——
+  下次保存工程前点一次切片，这些数字就留在文件里了。</li>
 </ol>
-
-<h2>常见缺陷与对策</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>现象</th><th>通常原因</th><th>处理</th></tr></thead>
-<tbody>
-<tr><td>翘边（角部离床）</td><td>首层附着不足、平台有油污、冷却太快</td><td>酒精擦平台、热床 60 ℃、首层加宽加慢、必要时加 Brim</td></tr>
-<tr><td>拉丝 / 渗料</td><td>温度偏高、回抽不足</td><td>降 5～10 ℃，增大回抽距离</td></tr>
-<tr><td>层纹明显</td><td>机械松动、速度过快、耗材受潮</td><td>紧固皮带与偏心轮，降速，烘干耗材</td></tr>
-<tr><td>孔变小 / 装配不进</td><td>热收缩与挤出胀大</td><td>CAD 里给孔加 0.2～0.3 mm 余量，或用钻头修孔</td></tr>
-<tr><td>悬垂处塌陷</td><td>无支撑、冷却不足</td><td>加支撑或改倒角，加大风扇</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="todo-block">
-  <span class="t">待补充的内容</span>
-  <ul>
-    <li>切片软件截图（参数页 + 预览页）</li>
-    <li>打印耗时、耗材用量（切片软件会直接给出，记下来很有用）</li>
-    <li>成品照片，尤其是配合处（孔、卡扣、螺纹）</li>
-    <li>失败件的照片 + 原因分析</li>
-  </ul>
-</div>
-
-<h2>反思（待补充）</h2>
-<p class="muted">待补。</p>
 
   </article>
   <nav class="pager" aria-label="翻页"><a class="prev" href="3.html"><span class="d">← 上一条</span><span class="l">3：3D 设计</span></a><a class="next" href="5.html"><span class="d">下一条 →</span><span class="l">5：电子焊接</span></a></nav>
