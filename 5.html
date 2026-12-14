@@ -30,73 +30,127 @@
     <header class="page-head">
       <h1>5：电子焊接</h1>
       <p class="sub">从面包板到能拿在手上的电路</p>
-      <ul class="meta"><li><b>日期</b>待补充</li><li><b>关键词</b>焊接 / 万用表 / 排错</li></ul>
+      <ul class="meta"><li><b>日期</b>2026-08-31 起</li><li><b>关键词</b>通孔 / 贴片 / LED 阵列</li><li><b>状态</b><span class="badge done">已完成</span></li></ul>
     </header>
     <div data-toc></div>
+<div class="callout tip"><span class="t">本节状态：已完成（板子焊通了，能点亮）</span>
+<p>焊的是一块 <strong>LED 阵列板</strong>：外圈一圈圆头 LED + 中间一个心形图案，用 CR2032 纽扣电池供电，
+拨动开关控制。这一块板同时练到了<strong>通孔焊接</strong>和<strong>贴片焊接</strong>两种工艺。</p></div>
 
-<div class="callout warn"><span class="t">本节状态：待补充</span>
-<p>工具、流程与安全注意事项已写好；<strong>实际焊接的作品、焊点特写照片尚未填写</strong>。</p></div>
+<h2>焊的是块什么板</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>部分</th><th>器件</th><th>焊接方式</th></tr></thead>
+<tbody>
+<tr><td>发光主体</td><td>外圈一圈圆头红色 LED（丝印 LED1～LED12）</td><td>通孔插件</td></tr>
+<tr><td>中间图案</td><td>心形轮廓上的小 LED（丝印 LED13～LED24）</td><td>贴片</td></tr>
+<tr><td>限流 / 偏置</td><td>贴片电阻 R13～R20（印着 <code>220</code>、<code>221</code> 等阻值标记）</td><td>贴片</td></tr>
+<tr><td>二极管</td><td>贴片二极管 D1～D12（黑色两脚封装，管体一端有标识线）</td><td>贴片</td></tr>
+<tr><td>另外一列</td><td>左右两侧的蓝色色环通孔电阻</td><td>通孔插件</td></tr>
+<tr><td>供电</td><td>CR2032 纽扣电池座（板上有 <code>+</code> 极性标记）</td><td>通孔插件</td></tr>
+<tr><td>开关</td><td>拨动开关 SW1</td><td>通孔插件</td></tr>
+<tr><td>接口</td><td>两组排针：<code>U27</code>（10 9 11 8 12 7）、<code>P1</code>（1 2 3 4 5 6 GND）</td><td>通孔插件</td></tr>
+</tbody>
+</table>
+</div>
+<p>板子丝印上印着 <code>1126759?A_P1_260831</code>，末尾的 <code>260831</code> 看着像日期（2026-08-31），
+应该是这块板的版本/批次标识。</p>
 
-<h2>本节要交付什么</h2>
+<h2>通电效果</h2>
+<div class="gallery">
+  <figure>
+    <img src="assets/img/solder-01.jpg" alt="焊接完成、通电点亮的 LED 阵列板" loading="lazy">
+    <figcaption>通电点亮：外圈一圈 + 中间心形，整体亮度比较均匀</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/solder-02.jpg" alt="同上的俯视照片，可见各 LED 丝印编号" loading="lazy">
+    <figcaption>俯视：能看清 LED1～LED24、D1～D12、R13～R20 的丝印</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/solder-03.jpg" alt="灯光较暗时的同块板，可看清器件布局与丝印" loading="lazy">
+    <figcaption>灯暗下来时：器件布局、贴片电阻的位置一目了然</figcaption>
+  </figure>
+</div>
+<p>能点亮这件事本身就说明了几件事：</p>
 <ul>
-  <li>一块能通电工作的电路（洞洞板或 PCB）；</li>
-  <li>焊点特写照片：好的焊点、以及自己焊坏的焊点；</li>
-  <li>一次“用万用表找出问题”的排查记录。</li>
+  <li><strong>没有主干短路</strong>：否则一上电电池就发烫、LED 全灭；</li>
+  <li><strong>极性没接反</strong>：LED 和贴片二极管都有方向，接反了对应的那几颗就不亮；</li>
+  <li><strong>限流电阻选得合适</strong>：整板亮度均匀，没有"某几颗特别亮/特别暗"的迹象。</li>
 </ul>
 
-<h2>工具与耗材</h2>
+<h2>一块板，两种焊法</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>类别</th><th>物品</th><th>说明</th></tr></thead>
+<thead><tr><th>环节</th><th>通孔（LED / 电阻 / 开关 / 电池座 / 排针）</th><th>贴片（D1–D12 / R13–R20 / 心形 LED）</th></tr></thead>
 <tbody>
-<tr><td>焊接</td><td>恒温烙铁、烙铁架、焊锡丝、助焊剂、吸锡带</td><td>烙铁温度 330～360 ℃（有铅）/ 360～380 ℃（无铅）</td></tr>
-<tr><td>辅助</td><td>镊子、斜口钳、剥线钳、热缩管、放大镜</td><td>贴片元件必备镊子和放大镜</td></tr>
-<tr><td>测量</td><td>万用表（通断/电压/电阻）、直流电源</td><td>上电前先量通断，能省掉很多冒烟</td></tr>
-<tr><td>防护</td><td>护目镜、抽风或通风</td><td>剪脚时的飞屑、焊锡烟雾都要防</td></tr>
+<tr><td>先怎么固定</td><td>引脚穿过去，元件本体自己就待住了</td><td>必须先固定一端，否则一碰就跑</td></tr>
+<tr><td>焊哪一面</td><td>焊<strong>背面</strong>，正面是元件面</td><td>焊<strong>同一面</strong>（元件所在面）</td></tr>
+<tr><td>怎样算合格</td><td>锡从焊盘爬到引脚上，<strong>孔被填满</strong>，呈小锥形</td><td>两端各形成<strong>小丘</strong>，能看到元件端头轮廓，不球不尖</td></tr>
+<tr><td>典型废品</td><td>虚焊（锡只挂在引脚上没润湿焊盘）、剪脚后松脱</td><td>立碑（一端翘起）、连锡（两端被一坨锡连起来）、偏移</td></tr>
+<tr><td>顺序</td><td>先焊矮的、再焊高的；排针最后焊</td><td>先小后大；先焊两端中有散热焊盘的一侧</td></tr>
 </tbody>
 </table>
 </div>
+<div class="callout tip"><span class="t">我自己的操作顺序</span>
+<p>贴片先只点一端（锡量少一点，能压住就行）→ 检查位置对齐 → 再焊另一端 → 最后回头把第一端补满。
+这样即使对歪了，也只用一个烙铁头就能调，不会两头都被锡锁死。</p></div>
 
-<h2>流程</h2>
-<ol class="steps">
-  <li><h4>先低后高、先小后大</h4><p>贴片电阻电容 → 芯片 → 排针/接插件 → 大件（电解电容、继电器）。矮的先焊，焊完才放得稳。</p></li>
-  <li><h4>先量后焊</h4><p>焊完每个关键节点先用万用表量一次通断，不要等全部焊完再查。</p></li>
-  <li><h4>上电前做三件事</h4><p>目检有没有连锡；量电源与地是否短路；限流电源从小到大给电压。</p></li>
-  <li><h4>焊点判断标准</h4><p>合格的焊点呈<strong>小丘状、表面光亮、润湿角小</strong>，能看出引脚轮廓；
-  球状、发暗、拉尖都是问题焊点。</p></li>
-</ol>
+<h2>从照片能看出的焊点情况</h2>
+<p>放大看两块区域（这点很关键，合格与不合格往往差在细节）：</p>
+<ul>
+  <li><strong>贴片电阻（R13～R20）</strong>：两端都有锡，边缘能看到润湿形成的小丘，没有明显的立碑；
+  个别点锡量偏多、略高，但不影响导通；</li>
+  <li><strong>排针（U27 / P1）</strong>：孔基本被锡填满，引脚与焊盘之间能看到锥形过渡，
+  个别针锡量偏多、略显鼓；</li>
+  <li><strong>通孔 LED</strong>：引脚根部被锡包住，说明焊接温度和时间够。</li>
+</ul>
+<div class="callout warn"><span class="t">但这还不能算"焊点验收"</span>
+<p>手机照片放大后细节会糊，<strong>只能看出"锡量够不够"，看不出"润湿好不好"</strong>（有没有冷焊、有没有虚焊的暗环）。
+严格的验收要用微距或放大镜逐点拍，或者干脆用万用表量通断。这一项我还没做，下面列成待补。</p></div>
 
-<h2>常见问题</h2>
+<h2>遇到的问题和解决过程</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+<thead><tr><th>#</th><th>现象</th><th>排查过程</th><th>真正的原因</th><th>解决</th></tr></thead>
 <tbody>
-<tr><td>虚焊</td><td>温度不够、助焊剂不足、焊盘氧化</td><td>补助焊剂重新加热，让焊锡真正润湿焊盘</td></tr>
-<tr><td>连锡</td><td>焊锡过多、引脚间距小</td><td>吸锡带吸走多余焊锡，或加助焊剂后用烙铁"拖"开</td></tr>
-<tr><td>立碑（贴片一端翘起）</td><td>两端受热不均</td><td>两端交替加热，或先用胶固定</td></tr>
-<tr><td>焊盘脱落</td><td>温度过高、加热时间过长</td><td>降低温度、缩短加热时间；已脱落的用飞线补救</td></tr>
-<tr><td>元件烫坏</td><td>焊接时间超过 5 秒</td><td>夹镊子散热，单点加热不超过 3～5 秒</td></tr>
+<tr><td>1</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td></tr>
+<tr><td>2</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td><td class="muted">待补</td></tr>
 </tbody>
 </table>
 </div>
+<p class="small muted">焊接时踩的坑（立碑、连锡、某颗不亮、电池座接触不良……）填进这张表。
+写"量了哪两点、读数是多少"，比写"修好了"有价值得多。</p>
 
-<div class="callout danger">
-  <span class="t">安全</span>
-  <p>烙铁用完立刻归架；<strong>不要用嘴吹焊锡烟雾</strong>；剪下的引脚尖会飞，戴护目镜；
-  电解电容注意极性，反接会鼓包甚至爆开。</p>
-</div>
+<h2>安全与注意事项</h2>
+<ul>
+  <li><strong>电池极性</strong>：装 CR2032 前先看板上的 <code>+</code> 标记，反装可能烧器件；</li>
+  <li><strong>烙铁温度</strong>：有铅 330～360 ℃、无铅 360～380 ℃；单点加热不超过 3～5 秒，否则烧盘；</li>
+  <li><strong>剪脚</strong>：剪下的引脚尖会飞，戴护目镜、别对着脸；</li>
+  <li><strong>排针最后焊</strong>：先焊排针容易挡住别的焊点。</li>
+</ul>
 
+<h2>成果</h2>
+<ul>
+  <li>实物照片 3 张（点亮 / 俯视 / 暗光）</li>
+  <li>通断验证：通电后整板点亮，未见短路</li>
+</ul>
 <div class="todo-block">
-  <span class="t">待补充的内容</span>
-  <ul>
-    <li>焊接作品的正面/背面照片</li>
-    <li>焊点特写（微距或放大），标注“合格 / 不合格”</li>
-    <li>万用表排错的过程记录（量了哪两点、读数是多少、结论是什么）</li>
-  </ul>
+<span class="t">还能补的证据</span>
+<ul>
+  <li><strong>微距焊点特写</strong>：贴片一个、通孔一个、排针一个，合格与可疑各标注出来</li>
+  <li>万用表排错记录：量了哪两点、读数多少、结论</li>
+  <li>如果这块板有灯序（流水灯/呼吸灯），录 5 秒视频 —— 那就说明不只是"亮"，而是在"跑程序"</li>
+</ul>
 </div>
 
-<h2>反思（待补充）</h2>
-<p class="muted">待补。</p>
+<h2>反思</h2>
+<ol>
+  <li><strong>贴片最怕"手抖"，不是怕"不会"。</strong>真正的难点是固定：只要一端先稳住，剩下就是重复动作；
+  反过来，两端都没固定就动烙铁，元件一定会跑。</li>
+  <li><strong>"亮"不等于"焊好"。</strong>虚焊的接点可能接触电阻大但暂时导通，用一段时间氧化后就断。
+  验收要靠万用表量通断，不能只靠眼睛和"它亮了"。</li>
+  <li><strong>顺序就是效率。</strong>先矮后高、先小后大、排针最后 —— 顺序错了不是做不成，是返工。</li>
+</ol>
 
   </article>
   <nav class="pager" aria-label="翻页"><a class="prev" href="4.html"><span class="d">← 上一条</span><span class="l">4：3D 打印</span></a><a class="next" href="6.html"><span class="d">下一条 →</span><span class="l">6：C 语言入门</span></a></nav>
