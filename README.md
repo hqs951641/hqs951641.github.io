@@ -156,7 +156,52 @@ codes2things-people/
 
 ---
 
-## 5. 维护约定
+## 5. 提交到 Gitee（课程汇总表要的是 gitee 链接）
+
+汇总表里同学们交的都是 `https://gitee.com/...`，所以除了 GitHub，还要有一份在 Gitee 上。
+
+### 方式 A：Gitee「导入已有仓库」（推荐，全程网页操作）
+
+1. 打开 <https://gitee.com/projects/new>，切到「**导入已有仓库**」；
+2. **Git 仓库 URL** 填：
+   ```
+   https://github.com/hqs951641/hqs951641.github.io
+   ```
+3. 仓库名填 `htmllog`，可见性选**公开**，点「创建」；
+4. Gitee 会自己把全部提交拉过来。完成后地址是：
+   ```
+   https://gitee.com/<你的Gitee用户名>/htmllog
+   ```
+
+### 方式 B：本地再推一份到 Gitee
+
+Gitee 上已有空仓库时，双击 **`4-推送到Gitee.bat`**，输入 Gitee 用户名、一路回车。
+第一次会让你输 Gitee 的**用户名 + 密码（或私人令牌）**。
+
+之后本地同时挂着两个远端：
+
+| 远端名 | 地址 | 用哪个脚本推 |
+|---|---|---|
+| `origin` | GitHub | `2-一键推送到GitHub.bat` |
+| `gitee` | Gitee | `4-推送到Gitee.bat` |
+
+两边同步：
+
+```powershell
+git push origin main; git push gitee main
+```
+
+### 关于 Gitee Pages
+
+Gitee Pages 需要**实名认证**，且不一定对个人开放。但作业要的是「**存放 HTMLLog 的 Git 仓库链接**」，
+仓库里有 `index.html` 就满足要求 —— 汇总表里也有同学直接链 `blob/main/index.html`，同样算数。
+
+如果实名认证通过、Pages 也能开，就在「仓库 → 服务 → Gitee Pages」里开启，
+地址形如 `https://<用户名>.gitee.io/<仓库名>/`。
+
+---
+
+## 6. 维护约定
 
 - 一个章节一次提交，提交信息写清楚"动了哪一章、动了什么"；
 - 图片放 `assets/img/`，文件名用小写英文 + 短横线（GitHub Pages 区分大小写，中文名容易被 URL 编码搞乱）；
