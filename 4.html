@@ -46,7 +46,7 @@
 <dl class="kv">
   <dt>零件</dt><dd><strong>戒指</strong>（环状件，<code>实体1.stl</code>，15934 个三角面）</dd>
   <dt>尺寸</dt><dd>外径 <strong>24 mm</strong> · 宽（轴向高度）<strong>6 mm</strong>（网格顶点 X −12～12、Y −3～3、Z −12～12，单位 mm）</dd>
-  <dt>材料</dt><dd><strong>PETG</strong>（Bambu PETG HF，密度 1.28 g/cm³，颜色 <code>#A7A9AA</code> 灰）</dd>
+  <dt>材料</dt><dd><strong>PETG</strong>（Bambu PETG HF，密度 1.28 g/cm³）。工程文件里记录的颜色是灰 <code>#A7A9AA</code>，<strong>实物是玫红</strong> —— 见下面「实物」一节的说明</dd>
   <dt>打印机</dt><dd>Bambu Lab <strong>A1 mini</strong>，0.4 mm 喷嘴</dd>
   <dt>切片软件</dt><dd>Bambu Studio 02.08.02.61</dd>
   <dt>配置档</dt><dd><code>0.20mm Standard @BBL A1M</code></dd>
@@ -103,11 +103,40 @@ PETG 的韧性和层间结合更好，卡进去不会崩边。代价是 PETG 更
   环形件底面小、最容易翘，这三样一起上才稳；</li>
   <li><strong>2 圈墙已经占了大半壁厚</strong>：壁厚约 1.3 mm，2 圈 = 0.8 mm，所以强度主要来自墙，不是那 15% 填充。</li>
 </ul>
-<div class="todo-block">
-<span class="t">还差两样</span>
+
+<h2>实物</h2>
+<div class="gallery">
+  <figure>
+    <img src="assets/img/ring-01.jpg" alt="打印出来的玫红色戒指，外圈有浮雕文字" loading="lazy">
+    <figcaption>成品：玫红色 PETG，外圈有一圈凸起的文字</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/ring-02.jpg" alt="戒指侧面，可见凸起的文字与均匀的环壁" loading="lazy">
+    <figcaption>侧面：文字是浮雕凸起的，环壁厚度均匀、内壁光滑</figcaption>
+  </figure>
+</div>
+<p>从实物上能印证的三点：</p>
 <ul>
-  <li>戒指实物照片（放在桌上 / 戴在手上各一张）—— 现在页面上只有切片预览，没有成品照</li>
-  <li>打印耗时与耗材克数（保存工程前先点一次「切片」）</li>
+  <li><strong>无支撑是对的</strong>：内壁光滑，没有任何支撑接触留下的疤痕；</li>
+  <li><strong>壁厚控制得住</strong>：2 圈墙 + 15% 填充打出来的环壁均匀，捏起来有刚性、不发软；</li>
+  <li><strong>首层没翘</strong>：底面平整贴在平台上，brim 撕掉的痕迹还在。</li>
+</ul>
+<div class="callout warn"><span class="t">发现一处「文件和实物不一致」</span>
+<p>工程文件里记录的耗材颜色是<strong>灰色 <code>#A7A9AA</code></strong>，实物却是<strong>玫红</strong>。
+说明实际打印时换了料，但 3MF 里的颜色没跟着更新。
+这件事让我意识到：<strong>3MF 能证明"参数"，不能证明"实物"</strong> —— 两者必须分开记录，
+否则别人按这个 3MF 打出来是灰的，而我交上来是红的，就对不上了。</p>
+</div>
+<div class="callout info"><span class="t">浮雕文字这一处其实没打好</span>
+<p>放大看，外圈凸起的文字边缘有明显<strong>拉丝和堆积</strong>。原因有两层：文字是很小的特征，
+每一层的笔画只有一两个挤出线宽；而 PETG 本来就爱拉丝。这也印证了上面参数表里"PETG 边缘毛刺"那一条。</p>
+<p>想改善的话：① 降 5～10 ℃ 喷嘴温度；② 确认回抽开着；③ 把文字做成<strong>凹刻</strong>而不是凸起
+（凹刻不会在顶层留下悬空笔画）；④ 只对这一面用 0.12 层高。</p>
+</div>
+<div class="todo-block">
+<span class="t">还差一样</span>
+<ul>
+  <li>打印耗时与耗材克数（保存工程前先点一次「切片」，数据才会写进 3MF）</li>
 </ul>
 </div>
 
@@ -126,7 +155,8 @@ PETG 的韧性和层间结合更好，卡进去不会崩边。代价是 PETG 更
 <thead><tr><th>问题</th><th>原因</th><th>下次怎么改</th></tr></thead>
 <tbody>
 <tr><td>表面有可见层纹</td><td>0.2 层高 + 未做后处理</td><td>外观件可以试 0.12 层高，或打磨 + 喷砂</td></tr>
-<tr><td>PETG 边缘偶尔有毛刺</td><td>拉丝、喷嘴残料</td><td>开回抽、打完用刀片修边、热风轻吹</td></tr>
+<tr><td>浮雕文字边缘拉丝 / 堆积</td><td>小特征 + PETG 易拉丝 + 0.2 层高太粗</td><td>降温 5～10 ℃、开回抽、改凹刻、该面用 0.12 层高</td></tr>
+<tr><td>3MF 记录的颜色与实物不符</td><td>换了料但没改工程里的耗材颜色</td><td>换料后在切片软件里同步改颜色，或把颜色写进日志备注</td></tr>
 <tr><td>没记录耗时与耗材</td><td>保存前没切片</td><td>保存工程前先切一次，数据自动写进 3MF</td></tr>
 <tr><td>只打了一个尺寸</td><td>没做指圈试戴 / 配合迭代</td><td>先打 1～2 个不同内径的试环，确认手感再打正式件</td></tr>
 </tbody>
