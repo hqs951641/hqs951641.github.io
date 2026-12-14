@@ -40,12 +40,12 @@
 
 <h2>打印了什么</h2>
 <figure>
-  <img src="assets/img/print-preview.png" alt="切片软件里的模型预览：一个灰色圆环" loading="lazy">
-  <figcaption>切片软件（Bambu Studio）里的模型预览：一个环形件，灰色 PETG。</figcaption>
+  <img src="assets/img/print-preview.png" alt="切片软件里的模型预览：一枚灰色戒指" loading="lazy">
+  <figcaption>切片软件（Bambu Studio）里的模型预览：一枚戒指，灰色 PETG。</figcaption>
 </figure>
 <dl class="kv">
-  <dt>零件</dt><dd>环形件（<code>实体1.stl</code>，15934 个三角面）</dd>
-  <dt>尺寸</dt><dd>外径 <strong>24 mm</strong> · 高 <strong>6 mm</strong>（网格顶点 X −12～12、Y −3～3、Z −12～12，单位 mm）</dd>
+  <dt>零件</dt><dd><strong>戒指</strong>（环状件，<code>实体1.stl</code>，15934 个三角面）</dd>
+  <dt>尺寸</dt><dd>外径 <strong>24 mm</strong> · 宽（轴向高度）<strong>6 mm</strong>（网格顶点 X −12～12、Y −3～3、Z −12～12，单位 mm）</dd>
   <dt>材料</dt><dd><strong>PETG</strong>（Bambu PETG HF，密度 1.28 g/cm³，颜色 <code>#A7A9AA</code> 灰）</dd>
   <dt>打印机</dt><dd>Bambu Lab <strong>A1 mini</strong>，0.4 mm 喷嘴</dd>
   <dt>切片软件</dt><dd>Bambu Studio 02.08.02.61</dd>
@@ -92,22 +92,25 @@ PETG 的韧性和层间结合更好，卡进去不会崩边。代价是 PETG 更
 内孔顶部立刻变成大悬垂，就必须加支撑 —— <strong>摆向比参数更影响结果</strong>。</p>
 
 <h2>打印结果</h2>
-<figure>
-  <img src="assets/img/finished-mario.jpg" alt="3D 打印件装配在圆形屏幕上" loading="lazy">
-  <figcaption>装配后的外观：外圈是 FDM 打印的灰色环件，层纹细密；内圈黑色件负责遮光。</figcaption>
-</figure>
-<div class="callout warn"><span class="t">一个尺寸上的疑点（待确认）</span>
-<p>3MF 里的环形件外径是 <strong>24 mm</strong>；而照片里这个外圈，按手指比例看大约 <strong>38～40 mm</strong>。
-两者对不上，意味着可能是<strong>两个不同的件</strong>（例如一个是外圈、一个是内圈或试装件），
-也可能是照片透视导致的估算偏差。<strong>在确认之前，不能把上面这张照片当作这个 3MF 的成品证据</strong>
-—— 这也是我把它单独标出来的原因：宁可少一张证据，也不要写错。</p>
+<div class="callout info"><span class="t">这是戒指，和中期项目的外壳不是同一个件</span>
+<p>这个 3MF 是一枚<strong>戒指</strong>：外径 24 mm、宽 6 mm 的环状件。
+它和中期项目那个圆形外壳（照片在第 9 章）是<strong>两件不同的东西</strong>，
+只是碰巧用了同一台机器、同一种材料（PETG 灰）。参数各自独立，不要混在一起看。</p>
 </div>
-<p>从成品能看出：</p>
+<p>这次打印能确认的结果：</p>
 <ul>
-  <li>层纹细密均匀（0.2 mm 层高在 24 mm 的件上大约 30 层），没有明显的层错位；</li>
-  <li>边缘没有翘起，说明 brim + 70 ℃ 热床起了作用；</li>
-  <li>表面是 PETG 典型的半哑光，不是 PLA 那种亮面。</li>
+  <li><strong>方向摆对了就完全不需要支撑</strong>：戒指竖直摆放时，每一层都是闭合圆环，没有任何悬垂；</li>
+  <li><strong>PETG 的附着力靠"板 + 温度 + brim"三件套</strong>：纹理 PEI 板 + 70 ℃ 热床 + 5 mm 自动 brim，
+  环形件底面小、最容易翘，这三样一起上才稳；</li>
+  <li><strong>2 圈墙已经占了大半壁厚</strong>：壁厚约 1.3 mm，2 圈 = 0.8 mm，所以强度主要来自墙，不是那 15% 填充。</li>
 </ul>
+<div class="todo-block">
+<span class="t">还差两样</span>
+<ul>
+  <li>戒指实物照片（放在桌上 / 戴在手上各一张）—— 现在页面上只有切片预览，没有成品照</li>
+  <li>打印耗时与耗材克数（保存工程前先点一次「切片」）</li>
+</ul>
+</div>
 
 <h2>3MF 里没存下来的数据</h2>
 <div class="callout warn"><span class="t">诚实记录：这次没记全</span>
@@ -126,7 +129,7 @@ PETG 的韧性和层间结合更好，卡进去不会崩边。代价是 PETG 更
 <tr><td>表面有可见层纹</td><td>0.2 层高 + 未做后处理</td><td>外观件可以试 0.12 层高，或打磨 + 喷砂</td></tr>
 <tr><td>PETG 边缘偶尔有毛刺</td><td>拉丝、喷嘴残料</td><td>开回抽、打完用刀片修边、热风轻吹</td></tr>
 <tr><td>没记录耗时与耗材</td><td>保存前没切片</td><td>保存工程前先切一次，数据自动写进 3MF</td></tr>
-<tr><td>尺寸只打了一个</td><td>没做试装迭代</td><td>配合件先打 0.2 mm 试片，确认公差再打整件</td></tr>
+<tr><td>只打了一个尺寸</td><td>没做指圈试戴 / 配合迭代</td><td>先打 1～2 个不同内径的试环，确认手感再打正式件</td></tr>
 </tbody>
 </table>
 </div>
