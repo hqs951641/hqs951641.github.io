@@ -13,8 +13,8 @@
         powershell -ExecutionPolicy Bypass -File .\deploy-gitee-clean.ps1 -NoPush
 #>
 param(
-    [string]$User,
-    [string]$Repo = "htmllog",
+    [string]$User = "sqhsunqihan",
+    [string]$Repo = "hqs-htmllog",
     [switch]$NoPush
 )
 
@@ -60,7 +60,7 @@ Write-Host ""
 Write-Host "发布目录：$pub" -ForegroundColor Cyan
 Write-Host ("包含 {0} 个文件，{1} MB" -f $files.Count, $mb) -ForegroundColor Cyan
 Write-Host "  保留：index.html + 0~13.html + assets/ + files/ + projects/" -ForegroundColor DarkGray
-Write-Host "  去掉：*.bat、*.ps1、README.md、TODO.md、怎么改.md、.gitignore" -ForegroundColor DarkGray
+Write-Host "  去掉：*.bat、*.ps1、README.md、TODO.md、怎么改.md、.gitignore、LICENSE" -ForegroundColor DarkGray
 Write-Host ""
 
 if ($NoPush) { Write-Host "只生成，不推送（-NoPush）。"; exit 0 }
