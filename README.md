@@ -38,9 +38,13 @@
 ├─ 1-填写个人信息.bat      双击运行：填写学号 / 专业班级
 ├─ 2-一键推送到GitHub.bat  双击运行：提交并推送到 GitHub
 ├─ 3-打开网站预览.bat      双击运行：在浏览器里看本地效果
+├─ 4-推送到Gitee.bat      双击运行：把完整仓库再推一份到 Gitee
+├─ 5-推送到Gitee(只含站点).bat  双击运行：**生成发布版并推 Gitee**（不含任何开发文件）
 ├─ 怎么改.md              手把手的修改指南（先看这个）
 ├─ set-profile.ps1       上面第 1 个 bat 调用的脚本
-└─ deploy.ps1            上面第 2 个 bat 调用的脚本
+├─ deploy.ps1            上面第 2 个 bat 调用的脚本
+├─ deploy-gitee.ps1      上面第 4 个 bat 调用的脚本
+└─ deploy-gitee-clean.ps1 上面第 5 个 bat 调用的脚本
 ```
 
 章节对照：
