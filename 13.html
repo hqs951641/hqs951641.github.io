@@ -30,61 +30,62 @@
     <header class="page-head">
       <h1>13：期末创新项目</h1>
       <p class="sub">把整学期的方法用在一件完整的作品上</p>
-      <ul class="meta"><li><b>日期</b>选题中</li><li><b>关键词</b>期末项目 / 里程碑</li></ul>
+      <ul class="meta"><li><b>日期</b>2026-12</li><li><b>关键词</b>机械臂 / 舵机 / 3D 打印</li></ul>
     </header>
     <div data-toc></div>
 
-<div class="callout warn"><span class="t">本节状态：待补充</span>
-<p>期末项目尚在选题阶段。<strong>三个候选方向与评价标准如下</strong>，确定后会在这里补上完整的过程记录。</p></div>
+<div class="callout tip"><span class="t">本节状态：进行中（2026-12-19 21:30 更新）</span>
+<p>期末项目确定为 <strong>一台 3D 打印结构的小型机械臂</strong>：大臂、小臂、抓夹三个关节用舵机驱动，底部转盘用步进电机旋转。
+截至 12 月 19 日 21:30，结构件已打印，<strong>三路舵机接线完成、可以驱动</strong>；底部转盘的<strong>步进电机损坏，正在更换</strong>。</p></div>
 
-<h2>选项目的三条硬标准</h2>
-<ol>
-  <li><strong>能在一个月内做完</strong>：必须先能拆到"每周有可验收的中间产物"。</li>
-  <li><strong>至少覆盖两门课的技术</strong>：三维设计/加工 + 嵌入式 + 电路，不能只是又一次写代码。</li>
-  <li><strong>真的有人会用</strong>：能找到 3 个愿意试用的真实用户，而不是"我觉得挺酷"。</li>
-</ol>
-
-<h2>三个候选方向</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>#</th><th>想法</th><th>解决什么问题</th><th>技术跨度</th><th>风险</th></tr></thead>
-<tbody>
-<tr><td>A</td><td>中期项目的产品化延续</td><td>把中期做出来的东西做成能长期使用的成品：加 PCB、做外壳、做可靠性测试</td><td>PCB + 建模 + 嵌入式</td><td>创新性不足，容易变成"把作业再做一遍"</td></tr>
-<tr><td>B</td><td>面向视障者的按键式语音提示装置</td><td>无法读取屏幕信息</td><td>嵌入式 + 结构 + 交互设计</td><td>语音合成模块供货与调参时间不可控</td></tr>
-<tr><td>C</td><td>可重构的模块化传感器底座</td><td>每换一个传感器就要重做一套东西</td><td>磁吸/卡扣结构 + 总线协议</td><td>机械配合精度要求高，3D 打印公差难保证</td></tr>
-</tbody>
-</table>
-</div>
-<p>倾向于 <strong>A + C 的结合</strong>：把中期项目做成真正能交付的产品形态，同时把接口标准化，
-避免每加一个传感器就重做一次外壳。</p>
-
-<h2>计划里程碑</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>时间</th><th>目标</th><th>验收方式</th></tr></thead>
-<tbody>
-<tr><td>第 1 周</td><td>确定题目、画出系统框图、列出 BOM</td><td>框图 + 清单能交给别人照着买料</td></tr>
-<tr><td>第 2 周</td><td>完成 PCB 打样下单 + 外壳建模首版</td><td>Gerber 通过 DRC；模型能导出 STL</td></tr>
-<tr><td>第 3 周</td><td>焊接调试 + 固件移植</td><td>板子能跑通全部传感器</td></tr>
-<tr><td>第 4 周</td><td>装配 + 连续运行测试 + 文档</td><td>连续运行 72 小时无故障，记录完整</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2>希望最终交出的东西</h2>
+<h2>项目：小型机械臂</h2>
+<p>期中做的是"信息型"的装置（圆形触屏、显示与联网），期末换成"动作型"的作品：把 3D 打印的结构件、
+舵机和步进电机拼成一台能抓东西的小机械臂。</p>
+<p>它把一学期学到的东西串在了一起：</p>
 <ul>
-  <li>一个能连续运行、有人真的在用的作品；</li>
-  <li>完整的可复现资料：原理图、PCB 文件、模型、源码、BOM、装配说明；</li>
-  <li>一份诚实的测试记录 —— 包括它在哪里失效、为什么。</li>
+  <li><strong>3D 设计 / 打印</strong>：底座、大臂、小臂、抓夹的结构件和齿轮；</li>
+  <li><strong>嵌入式</strong>：多路舵机控制与关节动作；</li>
+  <li><strong>机电配合</strong>：舵机限位、齿轮传动、转盘步进的安装。</li>
+</ul>
+
+<h2>3D 打印结构</h2>
+<div class="gallery">
+  <figure>
+    <img src="assets/img/arm-print-parts.png" alt="机械臂 3D 打印结构件排版：三个带镂空的底座/支架件" loading="lazy">
+    <figcaption>3D 打印结构件：三个带镂空的底座 / 支架件</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/img/arm-joint-gear.png" alt="机械臂关节结构：舵机与齿轮传动" loading="lazy">
+    <figcaption>关节结构：舵机 + 齿轮传动</figcaption>
+  </figure>
+</div>
+
+<h2>进度（截至 2026-12-19 21:30）</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>部分</th><th>状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>大臂舵机</td><td><strong>✅ 已接线，可驱动</strong></td><td>接线完成，能动作</td></tr>
+<tr><td>小臂舵机</td><td><strong>✅ 已接线，可驱动</strong></td><td>接线完成，能动作</td></tr>
+<tr><td>抓夹舵机</td><td><strong>✅ 已接线，可驱动</strong></td><td>接线完成，能动作</td></tr>
+<tr><td>底部转盘步进电机</td><td><strong>⚠️ 损坏，更换中</strong></td><td>换好后接回转盘</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>下一步</h2>
+<ul>
+  <li>更换底部步进电机，接回转盘；</li>
+  <li>三路舵机联调，做"抬臂 → 抓夹开合 → 旋转"的连续动作；</li>
+  <li>补最终测试记录与演示视频。</li>
 </ul>
 
 <div class="todo-block">
 <span class="t">待补充的内容</span>
 <ul>
-  <li>最终选题与一句问题陈述</li>
-  <li>用户访谈记录（至少 3 人）</li>
-  <li>每周的中间产物与照片</li>
-  <li>最终测试数据与结论</li>
+  <li>控制代码与接线图</li>
+  <li>步进电机更换后的联调记录</li>
+  <li>最终演示视频与测试数据</li>
 </ul>
 </div>
 
